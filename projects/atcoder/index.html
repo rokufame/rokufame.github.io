@@ -1,0 +1,663 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>AtCoder | ろくふぁめ</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E🖋%3C/text%3E%3C/svg%3E">
+<style>
+/* ===== メニューバー（サイト共通。ここは触らない） ===== */
+
+:root {
+  color-scheme: dark;
+  --bg: #000;
+  --panel: #141414;
+  --line: #2a2a2a;
+  --text: #ececec;
+  --muted: #9a9a9a;
+  --accent: #8fd6ea;
+  --header-h: 56px;
+  box-sizing: border-box;
+  padding-top: env(safe-area-inset-top, 0px);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+html { scroll-padding-top: env(safe-area-inset-top, 0px); }
+*, *::before, *::after { box-sizing: inherit; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic UI", "Noto Sans JP", Meiryo, sans-serif;
+  line-height: 1.8;
+}
+body::before {
+  content: ""; position: fixed; inset: 0 0 auto; z-index: 20;
+  height: env(safe-area-inset-top, 0px); background: var(--bg);
+}
+
+/* ---- header ---- */
+.site-header {
+  position: sticky; top: env(safe-area-inset-top, 0px); z-index: 10;
+  background: var(--bg); border-bottom: 1px solid var(--line);
+}
+.bar {
+  max-width: 1080px; margin: 0 auto; padding: 0 20px;
+  height: var(--header-h); display: flex; align-items: center; justify-content: space-between;
+}
+.site-name {
+  color: var(--text); text-decoration: none;
+  font-size: 1.15rem; font-weight: 700; letter-spacing: .02em;
+}
+.nav { display: flex; align-items: center; gap: 4px; margin: 0; padding: 0; list-style: none; }
+.nav > li { position: relative; }
+.nav a, .nav button {
+  display: block; padding: 8px 12px; border-radius: 6px;
+  font: inherit; font-size: .95rem; color: var(--muted);
+  background: var(--bg); border: 0; cursor: pointer; text-decoration: none;
+}
+.nav a:hover, .nav button:hover, .nav button[aria-expanded="true"] { color: var(--text); }
+.nav a:focus-visible, .nav button:focus-visible, .site-name:focus-visible, .menu-toggle:focus-visible {
+  outline: 2px solid var(--accent); outline-offset: 2px;
+}
+.nav button::after {
+  content: ""; display: inline-block; margin-left: 8px; vertical-align: 2px;
+  width: 6px; height: 6px; border-right: 1.5px solid currentColor; border-bottom: 1.5px solid currentColor;
+  transform: rotate(45deg); transition: transform .15s;
+}
+.nav button[aria-expanded="true"]::after { transform: rotate(225deg); vertical-align: -1px; }
+.has-drop { display: flex; align-items: center; }
+.has-drop > a { padding-right: 4px; }
+.nav .drop-toggle { padding: 8px 10px 8px 2px; }
+.nav .drop-toggle::after { margin-left: 0; }
+.nav .settings::after { content: none; }
+
+.dropdown {
+  position: absolute; top: calc(100% + 6px); left: 0; min-width: 190px;
+  margin: 0; padding: 6px; list-style: none;
+  background: var(--panel); border: 1px solid var(--line); border-radius: 8px;
+  display: none;
+}
+.dropdown.right { left: auto; right: 0; }
+.has-drop.open > .dropdown { display: block; }
+.dropdown a { color: var(--text); background: transparent; }
+.dropdown a:hover { background: #222; }
+.nav .settings {
+  display: flex; align-items: center; justify-content: center;
+  width: 36px; height: 36px; padding: 0; margin-left: 8px;
+  color: var(--muted); border: 1px solid var(--line);
+}
+.nav .settings svg { width: 18px; height: 18px; }
+.nav .settings:hover { color: var(--text); }
+.nav .settings:hover { border-color: var(--accent); }
+
+.menu-toggle { display: none; }
+
+/* ---- mobile ---- */
+@media (max-width: 760px) {
+  .menu-toggle {
+    display: block; background: var(--bg); border: 1px solid var(--line); color: var(--text);
+    padding: 6px 12px; border-radius: 6px; font: inherit; font-size: .9rem; cursor: pointer;
+  }
+  .nav {
+    display: none; position: absolute; left: 0; right: 0; top: var(--header-h);
+    flex-direction: column; align-items: stretch; gap: 0; padding: 8px 20px 16px;
+    background: var(--bg); border-bottom: 1px solid var(--line);
+  }
+  .site-header.menu-open .nav { display: flex; }
+  .nav > li { width: 100%; }
+  .nav a, .nav button { width: 100%; text-align: left; padding: 12px 8px; }
+  .has-drop { flex-wrap: wrap; }
+  .has-drop > a { flex: 1; width: auto; padding-right: 8px; }
+  .nav .drop-toggle { width: 48px; padding: 12px 0; text-align: center; }
+  .has-drop > .dropdown { width: 100%; }
+  .dropdown, .dropdown.right { position: static; border: 0; padding: 0 0 0 12px; background: none; }
+  .nav .settings { margin: 8px 0 0; width: 100%; }
+}
+
+
+
+.nav a[aria-current="page"] { color: var(--text); }
+
+/* ===== ここから下はこのページだけのデザイン ===== */
+body { background: #f2f2f2; }
+.ac {
+  color-scheme: light;
+  --ink: #333; --sub: #777; --bd: #ddd; --link: #337ab7; --head: #f5f5f5;
+  max-width: 1000px; margin: 0 auto; padding: 28px 16px 120px;
+  color: var(--ink); font-family: "Helvetica Neue", Arial, "Hiragino Kaku Gothic ProN", "Noto Sans JP", Meiryo, sans-serif;
+  font-size: 15px; line-height: 1.6;
+}
+.ac a { color: var(--link); text-decoration: none; }
+.ac a:hover { text-decoration: underline; }
+.crumb { margin: 0 0 14px; font-size: 13px; color: var(--sub); }
+
+/* タイトル */
+.title { display: flex; align-items: baseline; flex-wrap: wrap; gap: 4px 14px; margin: 0 0 18px; }
+.title h1 { margin: 0; font-size: 26px; font-weight: 700; color: #222; }
+.title .user { font-size: 20px; font-weight: 700; }
+.title .note { font-size: 13px; color: var(--sub); }
+
+/* タブ */
+.tabs { display: flex; flex-wrap: wrap; margin: 0; padding: 0; list-style: none; border-bottom: 1px solid var(--bd); }
+.tabs button {
+  margin-bottom: -1px; padding: 9px 16px; border: 1px solid transparent; border-radius: 4px 4px 0 0;
+  background: none; color: var(--link); font: inherit; cursor: pointer;
+}
+.tabs button:hover { background: #e8e8e8; }
+.tabs button[aria-selected="true"] { color: #555; background: #fff; border-color: var(--bd) var(--bd) #fff; cursor: default; }
+.tabs button:focus-visible { outline: 2px solid var(--link); outline-offset: -2px; }
+.tab-panel { padding: 20px 0 0; }
+.tab-panel[hidden] { display: none; }
+
+/* パネル */
+.panel { margin: 0 0 20px; background: #fff; border: 1px solid var(--bd); border-radius: 4px; }
+.panel-h { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap;
+  padding: 10px 15px; background: var(--head); border-bottom: 1px solid var(--bd); border-radius: 4px 4px 0 0; font-weight: 700; }
+.panel-b { padding: 15px; }
+.empty { padding: 28px 15px; text-align: center; color: var(--sub); }
+
+/* 成績 */
+.grid { display: grid; grid-template-columns: 280px 1fr; gap: 20px; align-items: start; }
+.kv { width: 100%; border-collapse: collapse; }
+.kv th, .kv td { padding: 8px 12px; border-top: 1px solid var(--bd); text-align: left; }
+.kv tr:first-child th, .kv tr:first-child td { border-top: 0; }
+.kv th { width: 45%; color: var(--sub); font-weight: 400; background: #fafafa; }
+.kv td { font-weight: 700; }
+
+.modes { display: inline-flex; border: 1px solid #ccc; border-radius: 4px; overflow: hidden; }
+.modes button { padding: 3px 12px; border: 0; border-left: 1px solid #ccc; background: #fff; color: #333; font: inherit; font-size: 13px; font-weight: 400; cursor: pointer; }
+.modes button:first-child { border-left: 0; }
+.modes button[aria-pressed="true"] { background: #e6e6e6; box-shadow: inset 0 2px 4px rgba(0,0,0,.12); }
+#graph { display: block; width: 100%; height: auto; }
+#graph text { font-size: 11px; fill: #888; font-family: inherit; }
+#graph .pt { cursor: pointer; }
+#graph .pt:hover, #graph .pt.on { stroke: #333; stroke-width: 2; }
+.pick { min-height: 1.6em; margin: 8px 0 0; font-size: 13px; color: var(--sub); }
+
+/* 表 */
+.tbl-wrap { overflow-x: auto; }
+.tbl { width: 100%; border-collapse: collapse; font-size: 14px; }
+.tbl th, .tbl td { padding: 8px 10px; border: 1px solid var(--bd); white-space: nowrap; }
+.tbl th { background: var(--head); text-align: center; font-weight: 700; }
+.tbl tbody tr:nth-child(odd) { background: #f9f9f9; }
+.tbl tbody tr:hover { background: #eef5fb; }
+.tbl td.c { text-align: center; }
+.tbl td.r { text-align: right; font-variant-numeric: tabular-nums; }
+.up { color: #2e7d32; font-weight: 700; }
+.down { color: #c62828; font-weight: 700; }
+.unrated { color: #aaa; }
+
+/* レート色 */
+.ac .rc0 { color: #808080; } .ac .rc1 { color: #804000; } .ac .rc2 { color: #008000; } .ac .rc3 { color: #00c0c0; }
+.ac .rc4 { color: #0000ff; } .ac .rc5 { color: #c0c000; } .ac .rc6 { color: #ff8000; } .ac .rc7 { color: #ff0000; }
+.rated-v { font-weight: 700; }
+
+/* 記事 */
+.chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.chip { padding: 2px 10px; border: 1px solid #ccc; border-radius: 999px; background: #fff; color: #555; font: inherit; font-size: 12px; font-weight: 400; cursor: pointer; }
+.chip[aria-pressed="true"] { background: var(--link); border-color: var(--link); color: #fff; }
+.arts { list-style: none; margin: 0; padding: 0; }
+.arts li { padding: 12px 15px; border-top: 1px solid var(--bd); }
+.arts li:first-child { border-top: 0; }
+.arts .meta { font-size: 12px; color: var(--sub); }
+.arts .ttl { display: block; font-size: 16px; font-weight: 700; }
+.arts .sum { margin: 2px 0 0; font-size: 13px; color: #555; }
+.tag { display: inline-block; margin-left: 6px; padding: 0 7px; border-radius: 3px; background: #5bc0de; color: #fff; font-size: 11px; }
+
+/* サイト集 */
+.search { width: 220px; max-width: 100%; padding: 4px 10px; border: 1px solid #ccc; border-radius: 4px; font: inherit; font-size: 13px; font-weight: 400; }
+.search:focus { outline: 2px solid #66afe9; border-color: #66afe9; }
+.cat { margin: 0; padding: 8px 15px; background: #fafafa; border-top: 1px solid var(--bd); font-size: 13px; color: var(--sub); }
+.cat:first-child { border-top: 0; }
+.sites { list-style: none; margin: 0; padding: 0; }
+.sites li { display: grid; grid-template-columns: 240px 1fr; gap: 12px; padding: 10px 15px; border-top: 1px solid #eee; }
+.sites .url { display: block; font-size: 12px; color: #999; word-break: break-all; }
+.sites .memo { font-size: 14px; color: #555; }
+
+@media (max-width: 760px) {
+  .grid { grid-template-columns: 1fr; }
+  .sites li { grid-template-columns: 1fr; gap: 2px; }
+}
+</style>
+</head>
+<body>
+
+<header class="site-header" id="siteHeader">
+  <div class="bar">
+    <a class="site-name" href="../../index.html">ろくふぁめ</a>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="mainNav">メニュー</button>
+    <ul class="nav" id="mainNav">
+      <li><a href="../../about.html">About</a></li>
+      <li><a href="../../future.html">Future</a></li>
+      <li><a href="../../notes/index.html">Notes</a></li>
+      <li><a href="../../tsubuyaki/index.html">Tsubuyaki</a></li>
+      <li><a href="../../done/index.html">Done</a></li>
+      <li><a href="../../knowledge/index.html">Knowledge</a></li>
+      <li><a href="../../projects.html" aria-current="page">Projects</a></li>
+      <li class="has-drop">
+        <a href="../../link.html">Link</a>
+        <button type="button" class="drop-toggle" aria-label="Linkのメニューを開く" aria-expanded="false" aria-haspopup="true"></button>
+        <ul class="dropdown right">
+          <li><a href="https://github.com/rokufame" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+          <li><a href="https://x.com/rokufame" target="_blank" rel="noopener noreferrer">X</a></li>
+        </ul>
+      </li>
+      <li>
+        <button type="button" class="settings" aria-label="サイト設定" title="サイト設定">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+        </button>
+      </li>
+    </ul>
+  </div>
+</header>
+
+<main class="ac">
+  <p class="crumb"><a href="../../projects.html">Projects</a> / AtCoder</p>
+
+  <div class="title">
+    <h1>AtCoder</h1>
+    <span class="user" id="userName"></span>
+    <span class="note">競技プログラミングの記録</span>
+  </div>
+
+  <!--
+    データはすべてこのフォルダの JSON に書く。HTML は触らなくていい。
+      history.json  … コンテスト成績（グラフと表の両方に出る）
+      articles.json … まとめ記事の一覧（記事本体は articles/ に。template.html をコピーして作る）
+      links.json    … サイト集
+  -->
+  <ul class="tabs" role="tablist">
+    <li><button role="tab" id="t-profile" aria-controls="p-profile" aria-selected="true">成績</button></li>
+    <li><button role="tab" id="t-history" aria-controls="p-history" aria-selected="false">コンテスト履歴</button></li>
+    <li><button role="tab" id="t-articles" aria-controls="p-articles" aria-selected="false">まとめ記事</button></li>
+    <li><button role="tab" id="t-links" aria-controls="p-links" aria-selected="false">サイト集</button></li>
+  </ul>
+
+  <section class="tab-panel" id="p-profile" role="tabpanel" aria-labelledby="t-profile">
+    <div class="grid">
+      <div class="panel">
+        <table class="kv">
+          <tr><th>Rating</th><td id="sRating">—</td></tr>
+          <tr><th>最高値</th><td id="sHigh">—</td></tr>
+          <tr><th>参加回数</th><td id="sCount">0</td></tr>
+          <tr><th>最終参加</th><td id="sLast">—</td></tr>
+        </table>
+      </div>
+      <div class="panel">
+        <div class="panel-h">
+          <span id="graphTitle">レート推移</span>
+          <span class="modes" role="group" aria-label="グラフの種類">
+            <button type="button" data-mode="rating" aria-pressed="true">Rating</button>
+            <button type="button" data-mode="perf" aria-pressed="false">Perf</button>
+            <button type="button" data-mode="rank" aria-pressed="false">順位</button>
+          </span>
+        </div>
+        <div class="panel-b">
+          <svg id="graph" viewBox="0 0 640 340" role="img" aria-label="レート推移のグラフ"></svg>
+          <p class="pick" id="pick">点にカーソルを合わせると詳細が出る</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="tab-panel" id="p-history" role="tabpanel" aria-labelledby="t-history" hidden>
+    <div class="panel tbl-wrap">
+      <table class="tbl">
+        <thead><tr><th>日付</th><th>コンテスト</th><th>順位</th><th>パフォーマンス</th><th>新レーティング</th><th>差分</th></tr></thead>
+        <tbody id="histBody"><tr><td colspan="6" class="empty">読み込み中…</td></tr></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="tab-panel" id="p-articles" role="tabpanel" aria-labelledby="t-articles" hidden>
+    <div class="panel">
+      <div class="panel-h"><span>まとめ記事</span><span class="chips" id="tagChips"></span></div>
+      <ul class="arts" id="artList"><li class="empty">読み込み中…</li></ul>
+    </div>
+  </section>
+
+  <section class="tab-panel" id="p-links" role="tabpanel" aria-labelledby="t-links" hidden>
+    <div class="panel">
+      <div class="panel-h"><span>サイト集</span><input class="search" id="siteQ" type="search" placeholder="絞り込み" aria-label="サイトを絞り込む"></div>
+      <div id="siteBox"><p class="empty">読み込み中…</p></div>
+    </div>
+  </section>
+</main>
+
+<script>
+
+(function () {
+  var header = document.getElementById('siteHeader');
+  var toggle = header.querySelector('.menu-toggle');
+  var drops = header.querySelectorAll('.has-drop');
+
+  function closeAll(except) {
+    drops.forEach(function (li) {
+      if (li === except) return;
+      li.classList.remove('open');
+      li.querySelector('button').setAttribute('aria-expanded', 'false');
+    });
+  }
+
+  drops.forEach(function (li) {
+    var btn = li.querySelector('button');
+    btn.addEventListener('click', function (e) {
+      e.stopPropagation();
+      var open = !li.classList.contains('open');
+      closeAll(li);
+      li.classList.toggle('open', open);
+      btn.setAttribute('aria-expanded', String(open));
+    });
+  });
+
+  toggle.addEventListener('click', function () {
+    var open = !header.classList.contains('menu-open');
+    header.classList.toggle('menu-open', open);
+    toggle.setAttribute('aria-expanded', String(open));
+  });
+
+  document.addEventListener('click', function () { closeAll(null); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeAll(null); });
+})();
+</script>
+
+<script>
+(function () {
+  /* ---------- 共通 ---------- */
+  function el(tag, cls, text) {
+    var e = document.createElement(tag);
+    if (cls) e.className = cls;
+    if (text != null) e.textContent = text;
+    return e;
+  }
+  function load(file) {
+    return fetch(file, { cache: 'no-store' }).then(function (r) {
+      if (!r.ok) throw new Error(file);
+      return r.json();
+    });
+  }
+  var COLORS = ['#808080', '#804000', '#008000', '#00c0c0', '#0000ff', '#c0c000', '#ff8000', '#ff0000'];
+  function tier(r) { return Math.max(0, Math.min(7, Math.floor(r / 400))); }
+  function colored(v) {
+    var s = el('span', 'rated-v rc' + tier(v), String(v));
+    return s;
+  }
+
+  /* ---------- タブ ---------- */
+  var tabs = document.querySelectorAll('.tabs [role="tab"]');
+  function show(id) {
+    tabs.forEach(function (t) {
+      var on = t.id === id;
+      t.setAttribute('aria-selected', String(on));
+      document.getElementById(t.getAttribute('aria-controls')).hidden = !on;
+    });
+  }
+  tabs.forEach(function (t) {
+    t.addEventListener('click', function () {
+      show(t.id);
+      if (t.id === 't-profile') draw();
+      history.replaceState(null, '', '#' + t.id.slice(2));
+    });
+  });
+  function fromHash() {
+    var h = location.hash.slice(1);
+    if (document.getElementById('t-' + h)) show('t-' + h);
+  }
+  window.addEventListener('hashchange', fromHash);
+  fromHash();
+
+  /* ---------- 成績・グラフ・履歴 ---------- */
+  var contests = [];
+  var mode = 'rating';
+  var NS = 'http://www.w3.org/2000/svg';
+  var svg = document.getElementById('graph');
+  var W = 640, H = 340, L = 48, R = 16, T = 14, Bm = 34;
+  function fit() {
+    var w = svg.getBoundingClientRect().width;
+    W = w ? Math.round(Math.max(300, Math.min(640, w))) : 640;
+    H = W < 500 ? 260 : 340;
+    svg.setAttribute('viewBox', '0 0 ' + W + ' ' + H);
+  }
+
+  function s(tag, attrs, parent) {
+    var e = document.createElementNS(NS, tag);
+    for (var k in attrs) e.setAttribute(k, attrs[k]);
+    (parent || svg).appendChild(e);
+    return e;
+  }
+
+  function draw() {
+    fit();
+    while (svg.firstChild) svg.removeChild(svg.firstChild);
+    var key = { rating: 'newRating', perf: 'perf', rank: 'rank' }[mode];
+    var pts = contests.filter(function (c) { return c.rated !== false && typeof c[key] === 'number'; });
+    document.getElementById('graphTitle').textContent =
+      { rating: 'レート推移', perf: 'パフォーマンス推移', rank: '順位推移' }[mode];
+
+    var pw = W - L - R, ph = H - T - Bm;
+    var lo, hi, inv = mode === 'rank';
+    if (inv) {
+      var mx = pts.length ? Math.max.apply(null, pts.map(function (p) { return p.rank; })) : 1000;
+      lo = 1; hi = Math.max(10, Math.ceil(mx * 1.1));
+    } else {
+      var top = pts.length ? Math.max.apply(null, pts.map(function (p) { return p[key]; })) : 0;
+      lo = 0; hi = Math.max(1200, Math.ceil((top + 200) / 400) * 400);
+    }
+    function y(v) { return inv ? T + (v - lo) / (hi - lo) * ph : T + ph - (v - lo) / (hi - lo) * ph; }
+
+    // 背景（レート色の帯）
+    if (!inv) {
+      for (var b = 0; b < hi; b += 400) {
+        var y1 = y(Math.min(b + 400, hi)), y2 = y(b);
+        s('rect', { x: L, y: y1, width: pw, height: y2 - y1, fill: COLORS[tier(b)], 'fill-opacity': .16 });
+        s('text', { x: L - 6, y: y2 + 4, 'text-anchor': 'end' }).textContent = b;
+      }
+      s('text', { x: L - 6, y: T + 4, 'text-anchor': 'end' }).textContent = hi;
+    } else {
+      s('rect', { x: L, y: T, width: pw, height: ph, fill: '#f7f9fc' });
+      [lo, Math.round((lo + hi) / 2), hi].forEach(function (v) {
+        s('text', { x: L - 6, y: y(v) + 4, 'text-anchor': 'end' }).textContent = v;
+      });
+    }
+    s('rect', { x: L, y: T, width: pw, height: ph, fill: 'none', stroke: '#ccc' });
+
+    if (!pts.length) {
+      s('text', { x: L + pw / 2, y: T + ph / 2, 'text-anchor': 'middle', style: 'font-size:14px' })
+        .textContent = 'まだ記録なし（history.json に追加すると出る）';
+      return;
+    }
+
+    // x は日付
+    var ts = pts.map(function (p) { return Date.parse(p.date); });
+    var t0 = Math.min.apply(null, ts), t1 = Math.max.apply(null, ts);
+    var pad = Math.max((t1 - t0) * .04, 86400000 * 7);
+    t0 -= pad; t1 += pad;
+    function x(t) { return L + (t - t0) / (t1 - t0) * pw; }
+
+    // 目盛り（月ごと、間引き）
+    var d = new Date(t0); d.setDate(1); d.setMonth(d.getMonth() + 1);
+    var months = [];
+    while (d.getTime() <= t1) { months.push(new Date(d)); d.setMonth(d.getMonth() + 1); }
+    var step = Math.max(1, Math.ceil(months.length / 8));
+    months.forEach(function (m, i) {
+      if (i % step) return;
+      var xx = x(m.getTime());
+      s('line', { x1: xx, x2: xx, y1: T, y2: T + ph, stroke: '#000', 'stroke-opacity': .06 });
+      s('text', { x: xx, y: H - Bm + 18, 'text-anchor': 'middle' })
+        .textContent = m.getFullYear() + '/' + (m.getMonth() + 1);
+    });
+
+    var line = pts.map(function (p, i) { return (i ? 'L' : 'M') + x(ts[i]).toFixed(1) + ' ' + y(p[key]).toFixed(1); }).join(' ');
+    s('path', { d: line, fill: 'none', stroke: inv ? '#337ab7' : '#888', 'stroke-width': 1.5 });
+
+    var pick = document.getElementById('pick');
+    pts.forEach(function (p, i) {
+      var c = s('circle', {
+        class: 'pt', cx: x(ts[i]), cy: y(p[key]), r: 5,
+        fill: inv ? '#337ab7' : COLORS[tier(p[key])], stroke: '#fff', 'stroke-width': 1.5
+      });
+      s('title', {}, c).textContent = p.name;
+      function info() {
+        svg.querySelectorAll('.pt.on').forEach(function (q) { q.classList.remove('on'); });
+        c.classList.add('on');
+        pick.textContent = p.date + '　' + p.name + '　順位 ' + (p.rank != null ? p.rank : '—') +
+          '　Perf ' + (p.perf != null ? p.perf : '—') + '　Rating ' + (p.newRating != null ? p.newRating : '—');
+      }
+      c.addEventListener('mouseenter', info);
+      c.addEventListener('click', info);
+    });
+  }
+
+  var rt; window.addEventListener('resize', function () { clearTimeout(rt); rt = setTimeout(draw, 150); });
+
+  document.querySelectorAll('.modes button').forEach(function (b) {
+    b.addEventListener('click', function () {
+      mode = b.dataset.mode;
+      var rt; window.addEventListener('resize', function () { clearTimeout(rt); rt = setTimeout(draw, 150); });
+
+  document.querySelectorAll('.modes button').forEach(function (o) { o.setAttribute('aria-pressed', String(o === b)); });
+      draw();
+    });
+  });
+
+  function fillHistory() {
+    var body = document.getElementById('histBody');
+    body.textContent = '';
+    if (!contests.length) {
+      var tr = el('tr'); var td = el('td', 'empty', 'まだ記録なし'); td.colSpan = 6; tr.appendChild(td); body.appendChild(tr);
+      return;
+    }
+    // 差分は古い順に計算してから、新しい順に表示
+    var prev = 0;
+    var rows = contests.map(function (c) {
+      var diff = null;
+      if (c.rated !== false && typeof c.newRating === 'number') { diff = c.newRating - prev; prev = c.newRating; }
+      return { c: c, diff: diff };
+    }).reverse();
+
+    rows.forEach(function (row) {
+      var c = row.c, tr = el('tr');
+      tr.appendChild(el('td', 'c', c.date));
+      var tdN = el('td');
+      if (c.url) { var a = el('a', '', c.name); a.href = c.url; a.target = '_blank'; a.rel = 'noopener noreferrer'; tdN.appendChild(a); }
+      else tdN.textContent = c.name;
+      tr.appendChild(tdN);
+      tr.appendChild(el('td', 'r', c.rank != null ? String(c.rank) : '—'));
+      var tdP = el('td', 'r'); if (typeof c.perf === 'number') tdP.appendChild(colored(c.perf)); else tdP.textContent = '—'; tr.appendChild(tdP);
+      var tdR = el('td', 'r');
+      if (c.rated === false) { tdR.className = 'r unrated'; tdR.textContent = 'Unrated'; }
+      else if (typeof c.newRating === 'number') tdR.appendChild(colored(c.newRating));
+      else tdR.textContent = '—';
+      tr.appendChild(tdR);
+      var tdD = el('td', 'r');
+      if (row.diff == null) tdD.textContent = '—';
+      else { tdD.textContent = (row.diff > 0 ? '+' : '') + row.diff; tdD.className = 'r ' + (row.diff > 0 ? 'up' : row.diff < 0 ? 'down' : ''); }
+      tr.appendChild(tdD);
+      body.appendChild(tr);
+    });
+  }
+
+  function fillProfile(user) {
+    var rated = contests.filter(function (c) { return c.rated !== false && typeof c.newRating === 'number'; });
+    var nameEl = document.getElementById('userName');
+    if (user) {
+      var a = el('a', '', user); a.href = 'https://atcoder.jp/users/' + encodeURIComponent(user);
+      a.target = '_blank'; a.rel = 'noopener noreferrer';
+      if (rated.length) a.className = 'rc' + tier(rated[rated.length - 1].newRating);
+      nameEl.appendChild(a);
+    }
+    if (!rated.length) return;
+    var cur = rated[rated.length - 1].newRating;
+    var high = Math.max.apply(null, rated.map(function (c) { return c.newRating; }));
+    var r = document.getElementById('sRating'); r.textContent = ''; r.appendChild(colored(cur));
+    var hh = document.getElementById('sHigh'); hh.textContent = ''; hh.appendChild(colored(high));
+    document.getElementById('sCount').textContent = rated.length;
+    document.getElementById('sLast').textContent = contests[contests.length - 1].date;
+  }
+
+  load('history.json').then(function (data) {
+    contests = (data.contests || []).slice().sort(function (a, b) { return a.date < b.date ? -1 : a.date > b.date ? 1 : 0; });
+    fillProfile(data.user);
+    fillHistory();
+    draw();
+  }).catch(function () {
+    draw();
+    document.getElementById('histBody').innerHTML = '<tr><td colspan="6" class="empty">history.json を読み込めなかった</td></tr>';
+  });
+
+  /* ---------- まとめ記事 ---------- */
+  load('articles.json').then(function (arts) {
+    arts.sort(function (a, b) { return a.date < b.date ? 1 : -1; });
+    var list = document.getElementById('artList');
+    var chips = document.getElementById('tagChips');
+    var active = null;
+    var tags = [];
+    arts.forEach(function (a) { (a.tags || []).forEach(function (t) { if (tags.indexOf(t) < 0) tags.push(t); }); });
+
+    function render() {
+      list.textContent = '';
+      var shown = arts.filter(function (a) { return !active || (a.tags || []).indexOf(active) >= 0; });
+      if (!shown.length) { list.appendChild(el('li', 'empty', 'まだ記事なし')); return; }
+      shown.forEach(function (a) {
+        var li = el('li');
+        var meta = el('div', 'meta', a.date);
+        (a.tags || []).forEach(function (t) { meta.appendChild(el('span', 'tag', t)); });
+        var link = el('a', 'ttl', a.title); link.href = a.file;
+        li.appendChild(meta); li.appendChild(link);
+        if (a.summary) li.appendChild(el('p', 'sum', a.summary));
+        list.appendChild(li);
+      });
+    }
+    tags.forEach(function (t) {
+      var b = el('button', 'chip', t); b.type = 'button'; b.setAttribute('aria-pressed', 'false');
+      b.addEventListener('click', function () {
+        active = active === t ? null : t;
+        chips.querySelectorAll('.chip').forEach(function (c) { c.setAttribute('aria-pressed', String(c.textContent === active)); });
+        render();
+      });
+      chips.appendChild(b);
+    });
+    render();
+  }).catch(function () {
+    document.getElementById('artList').innerHTML = '<li class="empty">articles.json を読み込めなかった</li>';
+  });
+
+  /* ---------- サイト集 ---------- */
+  load('links.json').then(function (links) {
+    var box = document.getElementById('siteBox');
+    var q = document.getElementById('siteQ');
+    function render() {
+      var k = q.value.trim().toLowerCase();
+      box.textContent = '';
+      var groups = {}, order = [];
+      links.forEach(function (s) {
+        var hay = (s.name + ' ' + (s.note || '') + ' ' + (s.category || '') + ' ' + s.url).toLowerCase();
+        if (k && hay.indexOf(k) < 0) return;
+        var c = s.category || 'その他';
+        if (!groups[c]) { groups[c] = []; order.push(c); }
+        groups[c].push(s);
+      });
+      if (!order.length) { box.appendChild(el('p', 'empty', k ? '該当なし' : 'まだ登録なし')); return; }
+      order.forEach(function (c) {
+        box.appendChild(el('h3', 'cat', c + '（' + groups[c].length + '）'));
+        var ul = el('ul', 'sites');
+        groups[c].forEach(function (s) {
+          var li = el('li'), left = el('div');
+          var a = el('a', '', s.name); a.href = s.url; a.target = '_blank'; a.rel = 'noopener noreferrer';
+          left.appendChild(a); left.appendChild(el('span', 'url', s.url.replace(/^https?:\/\//, '')));
+          li.appendChild(left); li.appendChild(el('div', 'memo', s.note || ''));
+          ul.appendChild(li);
+        });
+        box.appendChild(ul);
+      });
+    }
+    q.addEventListener('input', render);
+    render();
+  }).catch(function () {
+    document.getElementById('siteBox').innerHTML = '<p class="empty">links.json を読み込めなかった</p>';
+  });
+})();
+</script>
+
+</body>
+</html>

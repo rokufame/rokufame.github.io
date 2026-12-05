@@ -1,0 +1,44 @@
+[
+  {
+    "category": "公式",
+    "name": "AtCoder",
+    "url": "https://atcoder.jp/",
+    "note": "コンテスト本体。過去問もここから解ける"
+  },
+  {
+    "category": "練習",
+    "name": "AtCoder Problems",
+    "url": "https://kenkoooo.com/atcoder/",
+    "note": "過去問の一覧と難易度、自分の解いた記録"
+  },
+  {
+    "category": "練習",
+    "name": "AOJ（Aizu Online Judge）",
+    "url": "https://onlinejudge.u-aizu.ac.jp/",
+    "note": "螺旋本の問題を解く場所"
+  },
+  {
+    "category": "練習",
+    "name": "アルゴ式",
+    "url": "https://algo-method.com/",
+    "note": "アルゴリズムを段階的に練習できる"
+  },
+  {
+    "category": "読み物",
+    "name": "AtCoder に登録したら次にやること（drken）",
+    "url": "https://qiita.com/drken/items/fd4e5e3630d0f5859067",
+    "note": "過去問精選10問"
+  },
+  {
+    "category": "リファレンス",
+    "name": "AtCoder Library ドキュメント",
+    "url": "https://atcoder.github.io/ac-library/production/document_ja/",
+    "note": "ACL の使い方"
+  },
+  {
+    "category": "リファレンス",
+    "name": "cpprefjp",
+    "url": "https://cpprefjp.github.io/",
+    "note": "C++ の日本語リファレンス"
+  }
+]
