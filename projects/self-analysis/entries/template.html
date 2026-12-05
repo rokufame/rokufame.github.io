@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>深掘り | ろくふぁめ</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E🖋%3C/text%3E%3C/svg%3E">
+<style>
+/* ===== メニューバー（サイト共通。ここは触らない） ===== */
+
+:root {
+  color-scheme: dark;
+  --bg: #000;
+  --panel: #141414;
+  --line: #2a2a2a;
+  --text: #ececec;
+  --muted: #9a9a9a;
+  --accent: #8fd6ea;
+  --header-h: 56px;
+  box-sizing: border-box;
+  padding-top: env(safe-area-inset-top, 0px);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+html { scroll-padding-top: env(safe-area-inset-top, 0px); }
+*, *::before, *::after { box-sizing: inherit; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic UI", "Noto Sans JP", Meiryo, sans-serif;
+  line-height: 1.8;
+}
+body::before {
+  content: ""; position: fixed; inset: 0 0 auto; z-index: 20;
+  height: env(safe-area-inset-top, 0px); background: var(--bg);
+}
+
+/* ---- header ---- */
+.site-header {
+  position: sticky; top: env(safe-area-inset-top, 0px); z-index: 10;
+  background: var(--bg); border-bottom: 1px solid var(--line);
+}
+.bar {
+  max-width: 1080px; margin: 0 auto; padding: 0 20px;
+  height: var(--header-h); display: flex; align-items: center; justify-content: space-between;
+}
+.site-name {
+  color: var(--text); text-decoration: none;
+  font-size: 1.15rem; font-weight: 700; letter-spacing: .02em;
+}
+.nav { display: flex; align-items: center; gap: 4px; margin: 0; padding: 0; list-style: none; }
+.nav > li { position: relative; }
+.nav a, .nav button {
+  display: block; padding: 8px 12px; border-radius: 6px;
+  font: inherit; font-size: .95rem; color: var(--muted);
+  background: var(--bg); border: 0; cursor: pointer; text-decoration: none;
+}
+.nav a:hover, .nav button:hover, .nav button[aria-expanded="true"] { color: var(--text); }
+.nav a:focus-visible, .nav button:focus-visible, .site-name:focus-visible, .menu-toggle:focus-visible {
+  outline: 2px solid var(--accent); outline-offset: 2px;
+}
+.nav button::after {
+  content: ""; display: inline-block; margin-left: 8px; vertical-align: 2px;
+  width: 6px; height: 6px; border-right: 1.5px solid currentColor; border-bottom: 1.5px solid currentColor;
+  transform: rotate(45deg); transition: transform .15s;
+}
+.nav button[aria-expanded="true"]::after { transform: rotate(225deg); vertical-align: -1px; }
+.has-drop { display: flex; align-items: center; }
+.has-drop > a { padding-right: 4px; }
+.nav .drop-toggle { padding: 8px 10px 8px 2px; }
+.nav .drop-toggle::after { margin-left: 0; }
+.nav .settings::after { content: none; }
+
+.dropdown {
+  position: absolute; top: calc(100% + 6px); left: 0; min-width: 190px;
+  margin: 0; padding: 6px; list-style: none;
+  background: var(--panel); border: 1px solid var(--line); border-radius: 8px;
+  display: none;
+}
+.dropdown.right { left: auto; right: 0; }
+.has-drop.open > .dropdown { display: block; }
+.dropdown a { color: var(--text); background: transparent; }
+.dropdown a:hover { background: #222; }
+.nav .settings {
+  display: flex; align-items: center; justify-content: center;
+  width: 36px; height: 36px; padding: 0; margin-left: 8px;
+  color: var(--muted); border: 1px solid var(--line);
+}
+.nav .settings svg { width: 18px; height: 18px; }
+.nav .settings:hover { color: var(--text); }
+.nav .settings:hover { border-color: var(--accent); }
+
+.menu-toggle { display: none; }
+
+/* ---- mobile ---- */
+@media (max-width: 760px) {
+  .menu-toggle {
+    display: block; background: var(--bg); border: 1px solid var(--line); color: var(--text);
+    padding: 6px 12px; border-radius: 6px; font: inherit; font-size: .9rem; cursor: pointer;
+  }
+  .nav {
+    display: none; position: absolute; left: 0; right: 0; top: var(--header-h);
+    flex-direction: column; align-items: stretch; gap: 0; padding: 8px 20px 16px;
+    background: var(--bg); border-bottom: 1px solid var(--line);
+  }
+  .site-header.menu-open .nav { display: flex; }
+  .nav > li { width: 100%; }
+  .nav a, .nav button { width: 100%; text-align: left; padding: 12px 8px; }
+  .has-drop { flex-wrap: wrap; }
+  .has-drop > a { flex: 1; width: auto; padding-right: 8px; }
+  .nav .drop-toggle { width: 48px; padding: 12px 0; text-align: center; }
+  .has-drop > .dropdown { width: 100%; }
+  .dropdown, .dropdown.right { position: static; border: 0; padding: 0 0 0 12px; background: none; }
+  .nav .settings { margin: 8px 0 0; width: 100%; }
+}
+
+
+
+.nav a[aria-current="page"] { color: var(--text); }
+
+/* ===== ここから下はこのページだけのデザイン ===== */
+body { background: #f3eee4; }
+.en-page {
+  color-scheme: light;
+  --ink: #2b2622; --sub: #7a6f64; --line: #ddd3c3; --accent: #9a4a2f; --paper: #fbf8f2;
+  --serif: "Hiragino Mincho ProN", "Yu Mincho", "YuMincho", "Noto Serif JP", serif;
+  max-width: 700px; margin: 0 auto; padding: 40px 24px 160px;
+  color: var(--ink); font-family: var(--serif); font-size: 17px; line-height: 2.1;
+}
+.en-page a { color: var(--accent); }
+.crumb { margin: 0 0 56px; font-size: 13px; color: var(--sub); font-family: "Hiragino Sans", "Noto Sans JP", sans-serif; }
+.crumb a { text-decoration: none; }
+.en-page time { display: block; font-size: 13px; color: var(--sub); letter-spacing: .1em; }
+.en-page h1 { margin: 4px 0 40px; font-size: clamp(1.8rem, 5vw, 2.4rem); font-weight: 600; line-height: 1.5; }
+.en-page h2 { margin: 48px 0 12px; font-size: 1.25rem; font-weight: 600; }
+.en-page h2::before { content: "― "; color: var(--accent); }
+.en-page p { margin: 0 0 1.2em; }
+.found { margin: 48px 0 0; padding: 20px 24px; background: var(--paper); border-left: 3px solid var(--accent); }
+.found b { display: block; font-size: 12px; letter-spacing: .3em; color: var(--accent); font-weight: 400; }
+.found p { margin: 0; }
+.back { margin: 64px 0 0; font-size: 14px; }
+</style>
+</head>
+<body>
+
+<header class="site-header" id="siteHeader">
+  <div class="bar">
+    <a class="site-name" href="../../../index.html">ろくふぁめ</a>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="mainNav">メニュー</button>
+    <ul class="nav" id="mainNav">
+      <li><a href="../../../about.html">About</a></li>
+      <li><a href="../../../future.html">Future</a></li>
+      <li><a href="../../../notes/index.html">Notes</a></li>
+      <li><a href="../../../tsubuyaki/index.html">Tsubuyaki</a></li>
+      <li><a href="../../../done/index.html">Done</a></li>
+      <li><a href="../../../knowledge/index.html">Knowledge</a></li>
+      <li><a href="../../../projects.html" aria-current="page">Projects</a></li>
+      <li class="has-drop">
+        <a href="../../../link.html">Link</a>
+        <button type="button" class="drop-toggle" aria-label="Linkのメニューを開く" aria-expanded="false" aria-haspopup="true"></button>
+        <ul class="dropdown right">
+          <li><a href="https://github.com/rokufame" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+          <li><a href="https://x.com/rokufame" target="_blank" rel="noopener noreferrer">X</a></li>
+        </ul>
+      </li>
+      <li>
+        <button type="button" class="settings" aria-label="サイト設定" title="サイト設定">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+        </button>
+      </li>
+    </ul>
+  </div>
+</header>
+
+<main class="en-page">
+  <p class="crumb"><a href="../../../projects.html">Projects</a> / <a href="../index.html">自己分析</a></p>
+  <article>
+    <time datetime="2026-12-xx">2026-12-xx</time>
+    <h1>（問いのタイトル）</h1>
+
+    <!--
+      深掘り記事のひな形。
+      1. このファイルをコピーして名前を付ける（例: 2026-12-10-xxxx.html）
+      2. 日付・タイトル・本文を書き換える
+      3. ../index.html の「深掘り」に <li> を1行足す
+    -->
+    <h2>きっかけ</h2>
+    <p>なぜこの問いを考えようと思ったか。</p>
+
+    <h2>考えたこと</h2>
+    <p>思ったことをそのまま書く。</p>
+
+    <div class="found"><b>気づき</b><p>そこから出てきた一文。</p></div>
+
+  </article>
+  <p class="back"><a href="../index.html#deep">← 自己分析のまとめに戻る</a></p>
+</main>
+
+<script>
+
+(function () {
+  var header = document.getElementById('siteHeader');
+  var toggle = header.querySelector('.menu-toggle');
+  var drops = header.querySelectorAll('.has-drop');
+
+  function closeAll(except) {
+    drops.forEach(function (li) {
+      if (li === except) return;
+      li.classList.remove('open');
+      li.querySelector('button').setAttribute('aria-expanded', 'false');
+    });
+  }
+
+  drops.forEach(function (li) {
+    var btn = li.querySelector('button');
+    btn.addEventListener('click', function (e) {
+      e.stopPropagation();
+      var open = !li.classList.contains('open');
+      closeAll(li);
+      li.classList.toggle('open', open);
+      btn.setAttribute('aria-expanded', String(open));
+    });
+  });
+
+  toggle.addEventListener('click', function () {
+    var open = !header.classList.contains('menu-open');
+    header.classList.toggle('menu-open', open);
+    toggle.setAttribute('aria-expanded', String(open));
+  });
+
+  document.addEventListener('click', function () { closeAll(null); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeAll(null); });
+})();
+</script>
+
+</body>
+</html>
