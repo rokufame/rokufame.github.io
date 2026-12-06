@@ -169,6 +169,16 @@ body::before {
 .hub .crumb { margin: 0 0 32px; font-size: 13px; color: var(--muted); }
 .hub .crumb a { color: var(--muted); }
 .hub .empty { color: var(--muted); }
+
+.field { margin: 72px 0 0; }
+.field-title { margin: 0 0 6px; color: #fff; font-size: clamp(1.3rem, 3vw, 1.8rem); font-weight: 800; }
+.field-desc { margin: 0 0 20px; color: var(--muted); font-size: .95rem; }
+.field .empty { margin: 0; padding: 20px 24px; border: 1px dashed var(--line); border-radius: 14px; color: var(--muted); font-size: .9rem; }
+.room .room-meta { display: block; margin: 0 0 4px; color: var(--muted); font-size: .85rem; }
+.about-room { margin: 0 0 56px; padding: 24px 28px; border-left: 4px solid var(--c, #7cc49a); background: #0b0b0b; border-radius: 0 10px 10px 0; }
+.about-room p { margin: 0 0 12px; }
+.about-room p:last-child { margin: 0; }
+.about-room ul { margin: 0 0 12px; padding-left: 1.2em; }
 </style>
 </head>
 <body>
@@ -204,20 +214,21 @@ body::before {
 <main class="hub">
   <p class="crumb"><a href="../../projects.html">Projects</a> / 数学</p>
   <h1>数学</h1>
-  <p class="lead">数学の取り組み。</p>
+  <p class="lead">数学の取り組み。読んでいる本ごとに並べる。</p>
 
+<!-- 本を足すときは <li class="room book"> を1つコピーして書き換える（番号も1つ増やす） -->
   <ul class="rooms">
     <li class="room book">
       <a href="../reading/discrete-math/index.html">
         <span class="room-no">01</span>
-        <span><span class="room-name">離散数学</span><p class="room-desc">守屋悦朗『コンピュータサイエンスのための離散数学』を章ごとにまとめる。</p></span>
+        <span><span class="room-name">コンピュータサイエンスのための離散数学</span><span class="room-meta">守屋悦朗 ／ サイエンス社</span><p class="room-desc">章ごとのまとめ。</p></span>
         <span class="room-arrow" aria-hidden="true">→</span>
       </a>
     </li>
     <li class="room book">
       <a href="../reading/math-logic/index.html">
         <span class="room-no">02</span>
-        <span><span class="room-name">数理論理学</span><p class="room-desc">章ごとに読んで、要約を残す。</p></span>
+        <span><span class="room-name">数理論理学</span><span class="room-meta">鹿島亮 ／ 朝倉書店</span><p class="room-desc">章ごとのまとめ。</p></span>
         <span class="room-arrow" aria-hidden="true">→</span>
       </a>
     </li>

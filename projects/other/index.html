@@ -169,6 +169,16 @@ body::before {
 .hub .crumb { margin: 0 0 32px; font-size: 13px; color: var(--muted); }
 .hub .crumb a { color: var(--muted); }
 .hub .empty { color: var(--muted); }
+
+.field { margin: 72px 0 0; }
+.field-title { margin: 0 0 6px; color: #fff; font-size: clamp(1.3rem, 3vw, 1.8rem); font-weight: 800; }
+.field-desc { margin: 0 0 20px; color: var(--muted); font-size: .95rem; }
+.field .empty { margin: 0; padding: 20px 24px; border: 1px dashed var(--line); border-radius: 14px; color: var(--muted); font-size: .9rem; }
+.room .room-meta { display: block; margin: 0 0 4px; color: var(--muted); font-size: .85rem; }
+.about-room { margin: 0 0 56px; padding: 24px 28px; border-left: 4px solid var(--c, #7cc49a); background: #0b0b0b; border-radius: 0 10px 10px 0; }
+.about-room p { margin: 0 0 12px; }
+.about-room p:last-child { margin: 0; }
+.about-room ul { margin: 0 0 12px; padding-left: 1.2em; }
 </style>
 </head>
 <body>
@@ -206,11 +216,17 @@ body::before {
   <h1>その他</h1>
   <p class="lead">分野に収まらないもの。</p>
 
+  <div class="about-room">
+    <p>自己分析・情報・数学・英語のどの部屋にも収まらないものを置く場所。</p>
+    <p>いまあるのは「読書」の本棚だけ。本棚には、分野に関係なく読んでいる本・読み終わった本がすべて並ぶ。情報や数学の部屋にある本も、ここから同じページに行ける。分野で探すなら各部屋から、読んだ本をまとめて見るならここから。</p>
+    <p>新しく何かを始めて、どの部屋にも合わないときは、まずここに置く。中身が増えて一つの分野としてまとまってきたら、Projects に部屋を一つ増やして移す。</p>
+  </div>
+
   <ul class="rooms">
     <li class="room book">
       <a href="../reading/index.html">
         <span class="room-no">01</span>
-        <span><span class="room-name">読書</span><p class="room-desc">読んだ本を、章ごとにまとめて理解する（本棚）。</p></span>
+        <span><span class="room-name">読書</span><p class="room-desc">読んだ本を、章ごとにまとめて理解する。読書中・読了の本を一覧できる本棚。</p></span>
         <span class="room-arrow" aria-hidden="true">→</span>
       </a>
     </li>
