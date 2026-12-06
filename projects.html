@@ -158,6 +158,17 @@ body::before {
   .room-no { grid-column: 1 / -1; }
 }
 @media (prefers-reduced-motion: reduce) { .room a, .room a::before, .room-arrow { transition: none; } }
+
+.room.info { --c: #3fdc7f; }
+.room.info .room-name, .room.atcoder .room-name { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; letter-spacing: -.01em; }
+.room.math { --c: #b49cff; }
+.room.math .room-name, .room.book .room-name, .room.other .room-name, .room.english .room-name { font-family: "Hiragino Mincho ProN", "Yu Mincho", "Noto Serif JP", serif; font-weight: 600; }
+.room.english { --c: #ff8f7a; }
+.room.other { --c: #7cc49a; }
+.room.book { --c: #7cc49a; }
+.hub .crumb { margin: 0 0 32px; font-size: 13px; color: var(--muted); }
+.hub .crumb a { color: var(--muted); }
+.hub .empty { color: var(--muted); }
 </style>
 </head>
 <body>
@@ -172,7 +183,6 @@ body::before {
       <li><a href="notes/index.html">Notes</a></li>
       <li><a href="tsubuyaki/index.html">Tsubuyaki</a></li>
       <li><a href="done/index.html">Done</a></li>
-      <li><a href="knowledge/index.html">Knowledge</a></li>
       <li><a href="projects.html" aria-current="page">Projects</a></li>
       <li class="has-drop">
         <a href="link.html">Link</a>
@@ -193,34 +203,41 @@ body::before {
 
 <main class="hub">
   <h1>Projects</h1>
-  <p class="lead">取り組んでいることを、部屋に分けて置いておく。</p>
+  <p class="lead">取り組んでいることを、分野ごとの部屋に分けて置いておく。</p>
 
   <ul class="rooms">
-    <li class="room atcoder">
-      <a href="projects/atcoder/index.html">
-        <span class="room-no">01</span>
-        <span><span class="room-name">AtCoder</span><p class="room-desc">競技プログラミング。コンテストの記録と、解いた問題。</p></span>
-        <span class="room-arrow" aria-hidden="true">→</span>
-      </a>
-    </li>
     <li class="room self">
       <a href="projects/self-analysis/index.html">
-        <span class="room-no">02</span>
+        <span class="room-no">01</span>
         <span><span class="room-name">自己分析</span><p class="room-desc">自分への問いと、そこから出てきた言葉。</p></span>
         <span class="room-arrow" aria-hidden="true">→</span>
       </a>
     </li>
-    <li class="room kaggle">
-      <a href="projects/kaggle/index.html">
-        <span class="room-no">03</span>
-        <span><span class="room-name">Kaggle</span><p class="room-desc">データ分析コンペ。いまは勉強中。</p></span>
+    <li class="room info">
+      <a href="projects/info/index.html">
+        <span class="room-no">02</span>
+        <span><span class="room-name">情報</span><p class="room-desc">競技プログラミング、計算理論、データ分析など。</p></span>
         <span class="room-arrow" aria-hidden="true">→</span>
       </a>
     </li>
-    <li class="room reading">
-      <a href="projects/reading/index.html">
+    <li class="room math">
+      <a href="projects/math/index.html">
+        <span class="room-no">03</span>
+        <span><span class="room-name">数学</span><p class="room-desc">離散数学、数理論理学など。</p></span>
+        <span class="room-arrow" aria-hidden="true">→</span>
+      </a>
+    </li>
+    <li class="room english">
+      <a href="projects/english/index.html">
         <span class="room-no">04</span>
-        <span><span class="room-name">読書</span><p class="room-desc">読んだ本を、章ごとにまとめて理解する。</p></span>
+        <span><span class="room-name">英語</span><p class="room-desc">TOEFLに向けた勉強の記録。</p></span>
+        <span class="room-arrow" aria-hidden="true">→</span>
+      </a>
+    </li>
+    <li class="room other">
+      <a href="projects/other/index.html">
+        <span class="room-no">05</span>
+        <span><span class="room-name">その他</span><p class="room-desc">読書など、分野に収まらないもの。</p></span>
         <span class="room-arrow" aria-hidden="true">→</span>
       </a>
     </li>
