@@ -1,0 +1,21 @@
+{
+  "howto": "months に月の目標、weeks に週の目標を足す。month は \"2027-01\"、start はその週の初日（月曜）。goals の done を true にすると達成扱いになる。review にふりかえりを書ける（なくてもいい）",
+  "months": [
+    {
+      "month": "2026-12",
+      "goals": [
+        { "text": "ここに今月の目標を書く", "done": false }
+      ],
+      "review": ""
+    }
+  ],
+  "weeks": [
+    {
+      "start": "2026-12-07",
+      "goals": [
+        { "text": "ここに今週の目標を書く", "done": false }
+      ],
+      "review": ""
+    }
+  ]
+}
