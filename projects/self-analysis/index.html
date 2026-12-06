@@ -378,10 +378,11 @@ body { background: #f3eee4; }
 
       <section class="chapter" id="deep">
         <div class="chapter-h"><span class="no">09</span><h2>深掘り</h2><span class="en">Notes</span></div>
-        <!-- 深掘り記事は entries/template.html をコピーして作り、ここに <li> を足す（新しいものを上に） -->
+        <!-- 深掘り記事は entries/ に .md で書き、python3 tools/md2html.py を実行すると下の一覧が自動で更新される -->
         <ul class="deep">
+          <!-- entries:start（ここから entries:end までは自動で書き換わる。手で編集しない） -->
           <li class="none">まだ記事なし</li>
-          <!-- <li><a href="entries/2026-12-10-xxxx.html"><time datetime="2026-12-10">2026-12-10</time><span class="t">タイトル</span><span class="go" aria-hidden="true">→</span></a></li> -->
+          <!-- entries:end -->
         </ul>
       </section>
 

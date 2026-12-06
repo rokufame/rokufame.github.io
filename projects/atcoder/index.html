@@ -261,9 +261,9 @@ body { background: #f2f2f2; }
   </div>
 
   <!--
-    データはすべてこのフォルダの JSON に書く。HTML は触らなくていい。
+    データはこのフォルダの JSON に書く。HTML は触らなくていい。
       history.json  … コンテスト成績（グラフと表の両方に出る）
-      articles.json … まとめ記事の一覧（記事本体は articles/ に。template.html をコピーして作る）
+      articles.json … まとめ記事の一覧（自動。articles/ に .md を書いて python3 tools/md2html.py を実行すると更新される）
       links.json    … サイト集
   -->
   <ul class="tabs" role="tablist">
