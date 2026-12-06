@@ -169,6 +169,16 @@ body::before {
 .hub .crumb { margin: 0 0 32px; font-size: 13px; color: var(--muted); }
 .hub .crumb a { color: var(--muted); }
 .hub .empty { color: var(--muted); }
+
+.field { margin: 72px 0 0; }
+.field-title { margin: 0 0 6px; color: #fff; font-size: clamp(1.3rem, 3vw, 1.8rem); font-weight: 800; }
+.field-desc { margin: 0 0 20px; color: var(--muted); font-size: .95rem; }
+.field .empty { margin: 0; padding: 20px 24px; border: 1px dashed var(--line); border-radius: 14px; color: var(--muted); font-size: .9rem; }
+.room .room-meta { display: block; margin: 0 0 4px; color: var(--muted); font-size: .85rem; }
+.about-room { margin: 0 0 56px; padding: 24px 28px; border-left: 4px solid var(--c, #7cc49a); background: #0b0b0b; border-radius: 0 10px 10px 0; }
+.about-room p { margin: 0 0 12px; }
+.about-room p:last-child { margin: 0; }
+.about-room ul { margin: 0 0 12px; padding-left: 1.2em; }
 </style>
 </head>
 <body>
@@ -204,7 +214,7 @@ body::before {
 <main class="hub">
   <p class="crumb"><a href="../../projects.html">Projects</a> / 情報</p>
   <h1>情報</h1>
-  <p class="lead">情報系の取り組み。</p>
+  <p class="lead">情報系の取り組み。競技とコンペはそのまま、本は分野ごとに並べる。</p>
 
   <ul class="rooms">
     <li class="room atcoder">
@@ -214,21 +224,48 @@ body::before {
         <span class="room-arrow" aria-hidden="true">→</span>
       </a>
     </li>
-    <li class="room book">
-      <a href="../reading/computation-theory/index.html">
-        <span class="room-no">02</span>
-        <span><span class="room-name">計算理論</span><p class="room-desc">シプサ『計算理論の基礎』を章ごとにまとめる。</p></span>
-        <span class="room-arrow" aria-hidden="true">→</span>
-      </a>
-    </li>
     <li class="room kaggle">
       <a href="../kaggle/index.html">
-        <span class="room-no">03</span>
+        <span class="room-no">02</span>
         <span><span class="room-name">Kaggle</span><p class="room-desc">データ分析コンペ。いまは勉強中。</p></span>
         <span class="room-arrow" aria-hidden="true">→</span>
       </a>
     </li>
   </ul>
+
+<!--
+  分野ごとの本。本を足すときは、その分野の <ul class="rooms"> に <li class="room book"> を1つコピーして書き換える。
+  まだ本がない分野は <p class="empty"> になっているので、それを <ul class="rooms"> … </ul> に置き換える。
+  新しい分野を足すときは <section class="field"> ごとコピーする。
+-->
+<section class="field">
+  <h2 class="field-title">計算理論</h2>
+  <p class="field-desc">計算とは何か、何が計算できて何ができないか。オートマトン、計算可能性、計算量。</p>
+  <ul class="rooms">
+    <li class="room book">
+      <a href="../reading/computation-theory/index.html">
+        <span class="room-no">01</span>
+        <span><span class="room-name">計算理論の基礎</span><span class="room-meta">M. シプサ ／ 共立出版</span><p class="room-desc">章ごとのまとめ。</p></span>
+        <span class="room-arrow" aria-hidden="true">→</span>
+      </a>
+    </li>
+  </ul>
+</section>
+<section class="field">
+  <h2 class="field-title">アルゴリズム</h2>
+  <p class="field-desc">問題を効率よく解く手順と、そのためのデータ構造。</p>
+  <p class="empty">まだまとめている本はない。</p>
+</section>
+<section class="field">
+  <h2 class="field-title">OS</h2>
+  <p class="field-desc">コンピュータを動かす土台のソフトウェア。自作OSもここに。</p>
+  <p class="empty">まだまとめている本はない。</p>
+</section>
+<section class="field">
+  <h2 class="field-title">プログラミング</h2>
+  <p class="field-desc">言語そのものや、プログラムの書き方・作り方。</p>
+  <p class="empty">まだまとめている本はない。</p>
+</section>
 </main>
 
 <script>
