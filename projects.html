@@ -150,6 +150,8 @@ body::before {
 .room.self { --c: #e5b26b; }
 .room.self .room-name { font-family: "Hiragino Mincho ProN", "Yu Mincho", "Noto Serif JP", serif; font-weight: 600; }
 .room.kaggle { --c: #4fb3ff; }
+.room.reading { --c: #7cc49a; }
+.room.reading .room-name { font-family: "Hiragino Mincho ProN", "Yu Mincho", "Noto Serif JP", serif; font-weight: 600; }
 
 @media (max-width: 760px) {
   .room a { grid-template-columns: 1fr auto; gap: 8px 16px; padding: 24px 20px; }
@@ -191,7 +193,7 @@ body::before {
 
 <main class="hub">
   <h1>Projects</h1>
-  <p class="lead">取り組んでいることを、3つの部屋に分けて置いておく。</p>
+  <p class="lead">取り組んでいることを、部屋に分けて置いておく。</p>
 
   <ul class="rooms">
     <li class="room atcoder">
@@ -212,6 +214,13 @@ body::before {
       <a href="projects/kaggle/index.html">
         <span class="room-no">03</span>
         <span><span class="room-name">Kaggle</span><p class="room-desc">データ分析コンペ。いまは勉強中。</p></span>
+        <span class="room-arrow" aria-hidden="true">→</span>
+      </a>
+    </li>
+    <li class="room reading">
+      <a href="projects/reading/index.html">
+        <span class="room-no">04</span>
+        <span><span class="room-name">読書</span><p class="room-desc">読んだ本を、章ごとにまとめて理解する。</p></span>
         <span class="room-arrow" aria-hidden="true">→</span>
       </a>
     </li>
