@@ -4,7 +4,7 @@
     {
       "month": "2026-12",
       "goals": [
-        { "text": "ここに今月の目標を書く", "done": false }
+        { "text": "学習を高負荷で回すことにより、下地があることを証明する。", "done": false }
       ],
       "review": ""
     }
@@ -12,8 +12,13 @@
   "weeks": [
     {
       "start": "2026-12-07",
+      "end": "2026-12-11",
       "goals": [
-        { "text": "ここに今週の目標を書く", "done": false }
+        { "text": "２０講義", "done": false },
+        { "text": "計算理論の基礎", "done": false },
+        { "text": "数理論理学", "done": false },
+        { "text": "コンピュータの構成と設計", "done": false },
+        { "text": "英語", "done": false }
       ],
       "review": ""
     }
