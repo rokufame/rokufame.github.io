@@ -14,11 +14,13 @@
       "start": "2026-12-07",
       "end": "2026-12-11",
       "goals": [
-        { "text": "２０講義", "done": false },
-        { "text": "計算理論の基礎", "done": false },
-        { "text": "数理論理学", "done": false },
-        { "text": "コンピュータの構成と設計", "done": false },
-        { "text": "英語", "done": false }
+        { "text": "２０講義　20%達成", "done": false },
+        { "text": "計算理論の基礎 0%", "done": false },
+        { "text": "数理論理学　0%", "done": false },
+        { "text": "コンピュータの構成と設計　上　20%", "done": false },
+        { "text": "英語　学習 1/5", "done": false },
+        { "text": "追加項目　データサイエンスの講義が難しい。能力を向上させるべきなので、関連するであろうKaggleも触る。 0%", "done": false },
+        { "text": "本関係については、何度も読み直し、解像度を上げていくやり方にする！！", "done": false }
       ],
       "review": ""
     }
