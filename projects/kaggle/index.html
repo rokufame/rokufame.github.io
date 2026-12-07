@@ -119,13 +119,28 @@ body::before {
 .nav a[aria-current="page"] { color: var(--text); }
 
 /* ===== ここから下はこのページだけのデザイン ===== */
-.kg { max-width: 1080px; margin: 0 auto; padding: 40px 20px 160px; min-height: 70svh; }
-.kg .crumb { margin: 0 0 120px; font-size: 13px; color: var(--muted); }
+.kg { --k: #4fb3ff; --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; max-width: 1080px; margin: 0 auto; padding: 40px 20px 160px; min-height: 70svh; }
+.kg .crumb { margin: 0 0 72px; font-size: 13px; color: var(--muted); }
 .crumb a { color: var(--muted); text-decoration: none; }
-.crumb a:hover { color: #4fb3ff; }
+.crumb a:hover { color: var(--k); }
 .kg h1 { margin: 0; color: #fff; font-weight: 800; font-size: clamp(3rem, 10vw, 6rem); line-height: 1; }
-.kg h1 span { color: #4fb3ff; }
-.kg p { margin: 20px 0 0; color: var(--muted); }
+.kg h1 span { color: var(--k); }
+.kg .lead { margin: 20px 0 56px; color: var(--muted); }
+.comps { list-style: none; margin: 0; padding: 0; display: grid; gap: 16px; }
+.comp a {
+  position: relative; display: grid; grid-template-columns: 1fr auto auto; gap: 8px 24px; align-items: center;
+  padding: 32px; border: 1px solid var(--line); border-radius: 14px; color: var(--text); text-decoration: none;
+  background: linear-gradient(90deg, #0c1a26, transparent 60%); transition: border-color .2s, transform .2s;
+}
+.comp a:hover, .comp a:focus-visible { border-color: var(--k); transform: translateX(4px); outline: none; }
+.comp .name { margin: 0; color: #fff; font-size: clamp(1.6rem, 4vw, 2.4rem); font-weight: 800; line-height: 1.1; }
+.comp .desc { margin: 4px 0 0; color: var(--muted); font-size: .9rem; }
+.comp .meta { display: flex; gap: 24px; font-family: var(--mono); text-align: right; }
+.comp .meta small { display: block; color: var(--muted); font-size: .72rem; }
+.comp .meta b { color: #fff; font-size: 1.3rem; }
+.comp .arrow { color: var(--k); font-size: 1.4rem; transition: transform .2s; }
+.comp a:hover .arrow { transform: translateX(6px); }
+@media (max-width: 760px) { .comp a { grid-template-columns: 1fr; padding: 24px 20px; } .comp .meta { text-align: left; } }
 </style>
 </head>
 <body>
@@ -162,8 +177,40 @@ body::before {
 <main class="kg">
   <p class="crumb"><a href="../../projects.html">Projects</a> / <a href="../info/index.html">情報</a> / Kaggle</p>
   <h1>Kaggle<span>.</span></h1>
-  <p>勉強中。</p>
+  <p class="lead">データ分析コンペの記録。いまは勉強中。</p>
+  <ul class="comps">
+    <li class="comp" data-src="titanic/data.md">
+      <a href="titanic/index.html">
+        <span><p class="name">Titanic</p><p class="desc">乗客の生存を予測する入門コンペ。</p></span>
+        <span class="meta"><span><small>BEST</small><b data-k="best">—</b></span><span><small>提出</small><b data-k="subs">0</b></span><span><small>手順</small><b data-k="prog">0%</b></span></span>
+        <span class="arrow" aria-hidden="true">→</span>
+      </a>
+    </li>
+  </ul>
 </main>
+
+<script>
+// 各コンペの data.md から数字を読んで、カードに出す（提出の表と手順のチェックだけ数える）
+function readMd(md) {
+  md = md.replace(/<!--[\s\S]*?-->/g, "");
+  const part = name => (md.split(/^##\s+/m).find(s => s.startsWith(name)) || "");
+  const scores = part("提出").split("\n").filter(l => /^\|\s*\d{4}-/.test(l.trim()))
+    .map(l => Number(l.trim().replace(/^\||\|$/g, "").split("|")[1])).filter(n => !isNaN(n));
+  const steps = part("手順").split("\n").map(l => l.match(/^\s*-\s*\[( |x|X)\]/)).filter(Boolean);
+  const hi = !/higherIsBetter:\s*false/.test(md);
+  return { scores, total: steps.length, done: steps.filter(m => m[1] !== " ").length, hi };
+}
+document.querySelectorAll(".comp[data-src]").forEach(li => {
+  fetch(li.dataset.src).then(r => r.text()).then(readMd).then(d => {
+    const hi = d.hi, sc = d.scores;
+    const set = (k, v) => { li.querySelector(`[data-k="${k}"]`).textContent = v; };
+    if (sc.length) set("best", (hi ? Math.max(...sc) : Math.min(...sc)).toFixed(5).replace(/0+$/, ""));
+    set("subs", sc.length);
+    if (d.total) set("prog", Math.round(d.done / d.total * 100) + "%");
+  }).catch(() => {});
+});
+</script>
+
 
 <script>
 
