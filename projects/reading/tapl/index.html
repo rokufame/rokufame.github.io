@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<!-- md2html: このファイルは index.md から自動で作られた。直接編集しない -->
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>型システム入門 | ろくふぁめ</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E🖋%3C/text%3E%3C/svg%3E">
+<style>
+/* ===== メニューバー（サイト共通。ここは触らない） ===== */
+
+:root {
+  color-scheme: dark;
+  --bg: #000;
+  --panel: #141414;
+  --line: #2a2a2a;
+  --text: #ececec;
+  --muted: #9a9a9a;
+  --accent: #8fd6ea;
+  --header-h: 56px;
+  box-sizing: border-box;
+  padding-top: env(safe-area-inset-top, 0px);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+html { scroll-padding-top: env(safe-area-inset-top, 0px); }
+*, *::before, *::after { box-sizing: inherit; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic UI", "Noto Sans JP", Meiryo, sans-serif;
+  line-height: 1.8;
+}
+body::before {
+  content: ""; position: fixed; inset: 0 0 auto; z-index: 20;
+  height: env(safe-area-inset-top, 0px); background: var(--bg);
+}
+
+/* ---- header ---- */
+.site-header {
+  position: sticky; top: env(safe-area-inset-top, 0px); z-index: 10;
+  background: var(--bg); border-bottom: 1px solid var(--line);
+}
+.bar {
+  max-width: 1080px; margin: 0 auto; padding: 0 20px;
+  height: var(--header-h); display: flex; align-items: center; justify-content: space-between;
+}
+.site-name {
+  color: var(--text); text-decoration: none;
+  font-size: 1.15rem; font-weight: 700; letter-spacing: .02em;
+}
+.nav { display: flex; align-items: center; gap: 4px; margin: 0; padding: 0; list-style: none; }
+.nav > li { position: relative; }
+.nav a, .nav button {
+  display: block; padding: 8px 12px; border-radius: 6px;
+  font: inherit; font-size: .95rem; color: var(--muted);
+  background: var(--bg); border: 0; cursor: pointer; text-decoration: none;
+}
+.nav a:hover, .nav button:hover, .nav button[aria-expanded="true"] { color: var(--text); }
+.nav a:focus-visible, .nav button:focus-visible, .site-name:focus-visible, .menu-toggle:focus-visible {
+  outline: 2px solid var(--accent); outline-offset: 2px;
+}
+.nav button::after {
+  content: ""; display: inline-block; margin-left: 8px; vertical-align: 2px;
+  width: 6px; height: 6px; border-right: 1.5px solid currentColor; border-bottom: 1.5px solid currentColor;
+  transform: rotate(45deg); transition: transform .15s;
+}
+.nav button[aria-expanded="true"]::after { transform: rotate(225deg); vertical-align: -1px; }
+.has-drop { display: flex; align-items: center; }
+.has-drop > a { padding-right: 4px; }
+.nav .drop-toggle { padding: 8px 10px 8px 2px; }
+.nav .drop-toggle::after { margin-left: 0; }
+.nav .settings::after { content: none; }
+
+.dropdown {
+  position: absolute; top: calc(100% + 6px); left: 0; min-width: 190px;
+  margin: 0; padding: 6px; list-style: none;
+  background: var(--panel); border: 1px solid var(--line); border-radius: 8px;
+  display: none;
+}
+.dropdown.right { left: auto; right: 0; }
+.has-drop.open > .dropdown { display: block; }
+.dropdown a { color: var(--text); background: transparent; }
+.dropdown a:hover { background: #222; }
+.nav .settings {
+  display: flex; align-items: center; justify-content: center;
+  width: 36px; height: 36px; padding: 0; margin-left: 8px;
+  color: var(--muted); border: 1px solid var(--line);
+}
+.nav .settings svg { width: 18px; height: 18px; }
+.nav .settings:hover { color: var(--text); }
+.nav .settings:hover { border-color: var(--accent); }
+
+.menu-toggle { display: none; }
+
+/* ---- mobile ---- */
+@media (max-width: 760px) {
+  .menu-toggle {
+    display: block; background: var(--bg); border: 1px solid var(--line); color: var(--text);
+    padding: 6px 12px; border-radius: 6px; font: inherit; font-size: .9rem; cursor: pointer;
+  }
+  .nav {
+    display: none; position: absolute; left: 0; right: 0; top: var(--header-h);
+    flex-direction: column; align-items: stretch; gap: 0; padding: 8px 20px 16px;
+    background: var(--bg); border-bottom: 1px solid var(--line);
+  }
+  .site-header.menu-open .nav { display: flex; }
+  .nav > li { width: 100%; }
+  .nav a, .nav button { width: 100%; text-align: left; padding: 12px 8px; }
+  .has-drop { flex-wrap: wrap; }
+  .has-drop > a { flex: 1; width: auto; padding-right: 8px; }
+  .nav .drop-toggle { width: 48px; padding: 12px 0; text-align: center; }
+  .has-drop > .dropdown { width: 100%; }
+  .dropdown, .dropdown.right { position: static; border: 0; padding: 0 0 0 12px; background: none; }
+  .nav .settings { margin: 8px 0 0; width: 100%; }
+}
+
+
+
+.nav a[aria-current="page"] { color: var(--text); }
+
+/* ===== ここから下はこのページだけのデザイン ===== */
+body { background: #e9ece4; }
+.rd {
+  color-scheme: light;
+  --ink: #1f2a24; --sub: #66716a; --line: #cfd6cb; --accent: #2f6b4f; --card: #f7f8f4;
+  --serif: "Hiragino Mincho ProN", "Yu Mincho", "YuMincho", "Noto Serif JP", serif;
+  --sans: "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic UI", "Noto Sans JP", Meiryo, sans-serif;
+  color: var(--ink); font-family: var(--sans); font-size: 16px; line-height: 1.9;
+}
+.rd a { color: var(--accent); }
+.crumb { margin: 0 0 32px; font-size: 13px; color: var(--sub); }
+.crumb a { text-decoration: none; }
+.badge { display: inline-block; padding: 0 10px; border-radius: 999px; font-size: 12px; line-height: 1.9; background: #dfe6da; color: var(--sub); }
+.badge.reading { background: var(--accent); color: #fff; }
+.badge.done { background: #c9d8cc; color: var(--accent); }
+
+.rd-body h2 { margin: 2.2em 0 .6em; padding-bottom: 6px; border-bottom: 1px solid var(--line); font-family: var(--serif); font-size: 1.35rem; font-weight: 600; }
+.rd-body h3 { margin: 1.8em 0 .4em; font-size: 1.1rem; }
+.rd-body p, .rd-body ul, .rd-body ol { margin: 0 0 1.1em; }
+.rd-body ul, .rd-body ol { padding-left: 1.4em; }
+.rd-body blockquote { margin: 0 0 1.2em; padding: 6px 18px; border-left: 3px solid var(--accent); background: var(--card); color: #3c4a42; }
+.rd-body code { padding: 1px 5px; border-radius: 3px; background: #e3e8df; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: .88em; }
+.rd-body pre { margin: 0 0 1.2em; padding: 14px 16px; overflow-x: auto; background: #1f2a24; color: #e8ede6; border-radius: 6px; line-height: 1.6; }
+.rd-body pre code { padding: 0; background: none; color: inherit; }
+.rd-body table { width: 100%; margin: 0 0 1.2em; border-collapse: collapse; font-size: 15px; }
+.rd-body th, .rd-body td { padding: 6px 10px; border: 1px solid var(--line); text-align: left; }
+.rd-body th { background: #e3e8df; }
+.rd-body img { display: block; max-width: 100%; height: auto; margin: 0 auto; border-radius: 4px; }
+.rd-body p:has(> img:only-child) { margin: 1.6em 0; }
+.rd-body figure { margin: 1.6em 0; }
+.rd-body figcaption { margin-top: 8px; text-align: center; font-size: 13px; color: var(--sub); }
+.rd-body .katex-display { overflow-x: auto; overflow-y: hidden; padding: 4px 0; }
+.box { margin: 0 0 1.2em; padding: 14px 18px; background: var(--card); border: 1px solid var(--line); border-radius: 6px; }
+.box.def { border-left: 4px solid var(--accent); }
+.box.q { border-left: 4px solid #b5893a; }
+.box > p:first-child strong:first-child { display: block; font-size: 13px; color: var(--accent); letter-spacing: .1em; }
+.box.q > p:first-child strong:first-child { color: #8a6424; }
+.box p:last-child { margin-bottom: 0; }
+
+.rd { max-width: 980px; margin: 0 auto; padding: 40px 20px 160px; }
+.head { display: grid; grid-template-columns: 220px 1fr; gap: 40px; align-items: start; margin: 0 0 56px; }
+.cover { position: relative; aspect-ratio: 3 / 4; overflow: hidden; border-radius: 2px 6px 6px 2px; background: var(--accent);
+  box-shadow: 0 1px 2px rgba(0,0,0,.15), 0 10px 24px -10px rgba(0,0,0,.4); }
+.cover::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 8px; background: rgba(0,0,0,.18); z-index: 1; }
+.cover img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.cover .plain { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: space-between; padding: 22px 18px 18px 26px; color: #f3f1e8; }
+.cover .plain b { font-family: var(--serif); font-size: 1.3rem; font-weight: 600; line-height: 1.5; }
+.cover .plain span { font-size: 12px; opacity: .8; }
+.rd h1 { margin: 6px 0 10px; font-family: var(--serif); font-size: clamp(1.8rem, 5vw, 2.6rem); font-weight: 600; line-height: 1.4; }
+.info { margin: 0 0 20px; display: grid; grid-template-columns: auto 1fr; gap: 2px 16px; font-size: 14px; }
+.info dt { color: var(--sub); }
+.info dd { margin: 0; }
+
+.toc h2 { margin: 0 0 8px; font-family: var(--serif); font-size: 1.3rem; font-weight: 600; }
+.chapters { list-style: none; margin: 0 0 56px; padding: 0; border-top: 1px solid var(--line); }
+.chapters a { display: grid; grid-template-columns: 4.5em 1fr auto; gap: 12px; align-items: baseline; padding: 14px 4px; border-bottom: 1px solid var(--line); color: var(--ink); text-decoration: none; }
+.chapters a:hover { background: var(--card); }
+.chapters .no { font-family: var(--serif); color: var(--accent); }
+.chapters .ct { font-weight: 600; }
+.chapters time { font-size: 12px; color: var(--sub); }
+.chapters .none { padding: 16px 4px; color: var(--sub); border-bottom: 1px solid var(--line); }
+.note-h { margin: 0 0 8px; font-family: var(--serif); font-size: 1.3rem; font-weight: 600; }
+
+@media (max-width: 680px) {
+  .head { grid-template-columns: 140px 1fr; gap: 20px; }
+  .chapters a { grid-template-columns: 3.5em 1fr; }
+  .chapters time { grid-column: 2; }
+}
+</style>
+</head>
+<body>
+
+<header class="site-header" id="siteHeader">
+  <div class="bar">
+    <a class="site-name" href="../../../index.html">ろくふぁめ</a>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="mainNav">メニュー</button>
+    <ul class="nav" id="mainNav">
+      <li><a href="../../../about.html">About</a></li>
+      <li><a href="../../../future.html">Future</a></li>
+      <li><a href="../../../notes/index.html">Notes</a></li>
+      <li><a href="../../../tsubuyaki/index.html">Tsubuyaki</a></li>
+      <li><a href="../../../done/index.html">Done</a></li>
+      <li><a href="../../../plan/index.html">Plan</a></li>
+      <li><a href="../../../projects.html" aria-current="page">Projects</a></li>
+      <li class="has-drop">
+        <a href="../../../link.html">Link</a>
+        <button type="button" class="drop-toggle" aria-label="Linkのメニューを開く" aria-expanded="false" aria-haspopup="true"></button>
+        <ul class="dropdown right">
+          <li><a href="https://github.com/rokufame" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+          <li><a href="https://x.com/rokufame" target="_blank" rel="noopener noreferrer">X</a></li>
+        </ul>
+      </li>
+      <li>
+        <button type="button" class="settings" aria-label="サイト設定" title="サイト設定">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+        </button>
+      </li>
+    </ul>
+  </div>
+</header>
+
+<!--
+  本のページのひな形（tools/md2html.py が使う）。本は .md で書くので、ここは見た目を変えたいときだけ触る。
+  二重の波かっこで囲んだ名前が、本の index.md の中身に置き換わる。
+-->
+<main class="rd">
+  <p class="crumb"><a href="../../../projects.html">Projects</a> / <a href="../index.html">読書</a></p>
+  <div class="head">
+    <div class="cover"><div class="plain"><b>型システム入門</b><span>B.C.ピアス</span></div></div>
+    <div>
+      <span class="badge ">未読</span>
+      <h1>型システム入門</h1>
+      <dl class="info"><dt>著者</dt><dd>B.C.ピアス</dd><dt>出版社</dt><dd>オーム社</dd></dl>
+    </div>
+  </div>
+
+  <section class="toc">
+    <h2>章ごとのまとめ</h2>
+    <ul class="chapters">
+      <li class="none">まだまとめた章はなし</li>
+    </ul>
+  </section>
+
+  <section class="rd-body">
+<!--
+  章のまとめは 01.md, 02.md … として、このフォルダに作る（書き方は ../_example/01.md）。
+  読み始めたら status を「読書中」にして「started: 2026-12-01」の行を足す。
+  表紙の写真を載せるなら、このフォルダに置いて上に「cover: ファイル名」の行を足す。
+-->
+  </section>
+</main>
+
+<script>
+
+(function () {
+  var header = document.getElementById('siteHeader');
+  var toggle = header.querySelector('.menu-toggle');
+  var drops = header.querySelectorAll('.has-drop');
+
+  function closeAll(except) {
+    drops.forEach(function (li) {
+      if (li === except) return;
+      li.classList.remove('open');
+      li.querySelector('button').setAttribute('aria-expanded', 'false');
+    });
+  }
+
+  drops.forEach(function (li) {
+    var btn = li.querySelector('button');
+    btn.addEventListener('click', function (e) {
+      e.stopPropagation();
+      var open = !li.classList.contains('open');
+      closeAll(li);
+      li.classList.toggle('open', open);
+      btn.setAttribute('aria-expanded', String(open));
+    });
+  });
+
+  toggle.addEventListener('click', function () {
+    var open = !header.classList.contains('menu-open');
+    header.classList.toggle('menu-open', open);
+    toggle.setAttribute('aria-expanded', String(open));
+  });
+
+  document.addEventListener('click', function () { closeAll(null); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeAll(null); });
+})();
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+  onload="renderMathInElement(document.querySelector('.rd-body'), {delimiters: [{left: '$$', right: '$$', display: true}, {left: '$', right: '$', display: false}], throwOnError: false});"></script>
+
+</body>
+</html>
