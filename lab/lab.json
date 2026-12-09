@@ -1,0 +1,8 @@
+[
+  {
+    "date": "2026-12-09",
+    "title": "DNSキャッシュで応答時間は変わるか",
+    "url": "https://github.com/rokufame",
+    "memo": "dig を3回打って Query time と TTL を見る（URLはREADMEを作ったら差し替える）"
+  }
+]
