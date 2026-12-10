@@ -1,7 +1,7 @@
 {
   "logs": [
     { "date": "2026-12-07", "minutes": 30, "content": "computer", "memo": "https://simple.wikipedia.org/wiki/Computer_monitor テレビと異なり、チャンネルが変更できないんだね。様々なモニターがある。私はあまり詳しくないんだよね。モニターはモニターだろう？、って。広くて安いのならいいかもね。" },
-    
+    { "date": "2026-12-10", "minutes": 30, "content": "computer", "memo": "https://www.rfc-editor.org/rfc/rfc1925 cLUADEが持ってきてくれたこれ読む。見てきた。 It is always possible to aglutenate multiple separate problems into a single complex interdependent solution. In most cases this is a bad idea. この文刺さった。TOEFLの勉強と情報系の英語の文書を読み漁るの、一緒じゃないね。他のところに記述するか。" }
     
   ],
   "scores": []
