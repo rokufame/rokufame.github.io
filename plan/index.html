@@ -235,8 +235,29 @@ body::before {
 .pl-table .pl-slot { width: 5.5em; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; color: #fff; font-weight: 700; white-space: nowrap; }
 .pl-table .pl-time { width: 9em; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; color: var(--muted); white-space: nowrap; }
 .pl-table tr.rest td { color: var(--muted); font-weight: 400; }
+.pl-table td.empty { color: var(--muted); }
+.pl-sub { margin: 16px 0 6px; font-size: .8rem; font-weight: 700; letter-spacing: .08em; color: var(--muted); }
+.tw-day .pl-sub { margin-left: 40px; }
+.pl-plan { margin: 0; padding: 0 0 4px 40px; list-style: none; }
+.pl-plan li { display: grid; grid-template-columns: 4em 1fr; gap: 12px; padding: 4px 0; overflow-wrap: anywhere; }
+.pl-plan li span:first-child { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; color: var(--muted); }
+.bl-total { margin: 0 0 12px; color: var(--muted); font-size: .9rem; }
+.bl-total b { color: var(--text); font-weight: 700; }
+.bl-item > summary { align-items: baseline; flex-wrap: wrap; }
+.bl-item > summary .bl-text { color: var(--text); }
+.bl-st { flex: none; font-size: .72rem; padding: 1px 8px; border-radius: 999px; border: 1px solid var(--line); color: var(--muted); font-family: inherit; }
+.bl-st.doing { border-color: var(--accent); color: var(--accent); }
+.bl-st.done { border-color: transparent; background: var(--line); }
+.bl-item.is-done > summary .bl-text { color: var(--muted); text-decoration: line-through; text-decoration-color: var(--line); }
+.bl-kind { font-size: .75rem; color: var(--muted); }
+.bl-do { margin: 0; padding: 0 0 8px 40px; list-style: none; }
+.bl-do li { position: relative; padding: 4px 0 4px 20px; overflow-wrap: anywhere; }
+.bl-do li::before { content: ""; position: absolute; left: 4px; top: .95em; width: 6px; height: 6px; border-radius: 50%; background: var(--muted); }
+.bl-memo { margin: 0; padding: 0 0 12px 40px; color: var(--muted); font-size: .9rem; white-space: pre-wrap; }
 @media (max-width: 760px) {
   .pl-card { padding: 16px; }
+  .tw-day .pl-sub, .pl-plan { padding-left: 24px; margin-left: 0; }
+  .bl-do, .bl-memo { padding-left: 24px; }
   .pl-table td { display: block; width: auto; padding: 0; border: 0; }
   .pl-table tr { display: block; padding: 10px 0; border-bottom: 1px solid var(--line); }
   .pl-table tr:last-child { border-bottom: 0; }
@@ -276,8 +297,12 @@ body::before {
 
 <main class="about">
   <h1>Plan</h1>
-  <p>＊1か月・1週間ごとの目標、毎日の時間割、その日にやりきったこと（Done）をまとめた計画表です。</p>
-  <!-- 目標と時間割は plan.json、その日にやったことは done.json に追加する -->
+  <p>＊その日の計画とやりきったこと（Done）、1週間・1か月ごとの目標をまとめた計画表です。</p>
+  <!-- 月・週の目標と時間割の枠は plan.json、その日の計画（plan）とやったこと（items）は done.json、ストックは backlog.json に書く -->
+  <section class="pl-section">
+    <h2>今日の計画</h2>
+    <div id="today"></div>
+  </section>
   <section class="pl-section">
     <h2>月の目標</h2>
     <div id="months"></div>
@@ -287,8 +312,9 @@ body::before {
     <div id="weeks"></div>
   </section>
   <section class="pl-section">
-    <h2>毎日の計画</h2>
-    <div id="daily"></div>
+    <h2>ストック</h2>
+    <p class="pl-note">これからやりたい学習の貯め場所。週末にここから選んで、週の目標に移す。</p>
+    <div id="backlog"></div>
   </section>
 </main>
 
@@ -386,6 +412,19 @@ body::before {
     var ds = el('summary', null, md(d.date).replace(/（.）$/, '') + '（' + w + '）');
     ds.appendChild(el('span', 'tw-count', items.length + '件'));
     day.appendChild(ds);
+    var plan = planRows(d.plan);
+    if (plan.length) {
+      day.appendChild(el('p', 'pl-sub', '計画'));
+      var pl = el('ul', 'pl-plan');
+      plan.forEach(function (r) {
+        var li = el('li');
+        li.appendChild(el('span', null, r[0]));
+        li.appendChild(el('span', null, r[1]));
+        pl.appendChild(li);
+      });
+      day.appendChild(pl);
+      if (items.length) day.appendChild(el('p', 'pl-sub', 'Done'));
+    }
     var ul = el('ul', 'dn-list');
     items.forEach(function (t) { ul.appendChild(el('li', null, t)); });
     day.appendChild(ul);
@@ -395,7 +434,7 @@ body::before {
   function doneBlock(days, openFirst) {
     var box = el('details', 'pl-done');
     var total = days.reduce(function (n, d) { return n + (d.items || []).length; }, 0);
-    var sum = el('summary', null, 'この週のDone');
+    var sum = el('summary', null, 'この週の計画とDone');
     sum.appendChild(el('span', 'tw-count', days.length + '日 / ' + total + '件'));
     box.appendChild(sum);
     box.open = openFirst && days.length > 0;
@@ -428,39 +467,136 @@ body::before {
     }
   }
 
-  // 毎日の計画：時間割（daily.slots）を表にする。rest: true の行は休憩として薄く表示
-  function daily(d) {
-    var root = document.getElementById('daily');
-    if (!d || !d.slots || !d.slots.length) { root.appendChild(el('p', 'tw-empty', 'まだ毎日の計画はありません。')); return; }
-    var c = el('div', 'pl-card');
-    if (d.title) {
-      var h = el('div', 'pl-head');
-      h.appendChild(el('span', 'pl-label', d.title));
-      c.appendChild(h);
+  // 時間割の枠（plan.json の timetable）。その日の計画は done.json の plan に「"1限": "内容"」の形で書く
+  var timetable = [];
+  function planRows(plan) {
+    if (!plan) return [];
+    var known = timetable.map(function (t) { return t.slot; });
+    var rows = [];
+    timetable.forEach(function (t) { if (plan[t.slot]) rows.push([t.slot, plan[t.slot]]); });
+    Object.keys(plan).forEach(function (k) { if (known.indexOf(k) < 0 && plan[k]) rows.push([k, plan[k]]); });
+    return rows;
+  }
+
+  // 今日の計画：時間割の枠に、今日の plan を当てはめて表にする。今日の Done もその下に出す
+  function showToday(doneDays) {
+    var root = document.getElementById('today');
+    var d = doneDays.filter(function (x) { return x.date === today; })[0];
+    var c = el('div', 'pl-card now');
+    var h = el('div', 'pl-head');
+    h.appendChild(el('span', 'pl-label', md(today)));
+    h.appendChild(el('span', 'pl-tag', 'いま'));
+    c.appendChild(h);
+    if (!d || !d.plan) {
+      c.appendChild(el('p', 'tw-empty', 'まだ今日の計画はありません。'));
+    } else {
+      var table = el('table', 'pl-table'), tbody = el('tbody');
+      var shown = {};
+      timetable.forEach(function (t) {
+        var text = d.plan[t.slot] || (t.rest ? t.text : '');
+        var tr = el('tr', t.rest ? 'rest' : null);
+        tr.appendChild(el('td', 'pl-slot', t.slot));
+        tr.appendChild(el('td', 'pl-time', t.time || ''));
+        tr.appendChild(el('td', text ? null : 'empty', text || '—'));
+        tbody.appendChild(tr);
+        shown[t.slot] = true;
+      });
+      Object.keys(d.plan).forEach(function (k) {   // 枠にない名前で書いた計画も落とさない
+        if (shown[k] || !d.plan[k]) return;
+        var tr = el('tr');
+        tr.appendChild(el('td', 'pl-slot', k));
+        tr.appendChild(el('td', 'pl-time', ''));
+        tr.appendChild(el('td', null, d.plan[k]));
+        tbody.appendChild(tr);
+      });
+      table.appendChild(tbody); c.appendChild(table);
     }
-    if (d.note) c.appendChild(el('p', 'pl-note', d.note));
-    var table = el('table', 'pl-table'), tbody = el('tbody');
-    d.slots.forEach(function (s) {
-      var tr = el('tr', s.rest ? 'rest' : null);
-      tr.appendChild(el('td', 'pl-slot', s.slot));
-      tr.appendChild(el('td', 'pl-time', s.time));
-      tr.appendChild(el('td', null, s.text));
-      tbody.appendChild(tr);
-    });
-    table.appendChild(tbody); c.appendChild(table);
+    if (d && (d.items || []).length) {
+      c.appendChild(el('p', 'pl-sub', 'Done'));
+      var ul = el('ul', 'dn-list');
+      d.items.forEach(function (t) { ul.appendChild(el('li', null, t)); });
+      c.appendChild(ul);
+    }
+    if (d && d.memo) c.appendChild(el('p', 'dn-memo', d.memo));
     root.appendChild(c);
+  }
+
+  // ストック：分野ごとに畳む。各項目は「何時間・何をやるか」を開いて見られる
+  var ST_CLASS = { '進行中': 'doing', '済み': 'done' };
+  var ST_ORDER = { '進行中': 0, '未着手': 1, '済み': 2 };
+  function hoursText(h) { return (Math.round(h * 10) / 10) + '時間'; }
+  function showBacklog(data) {
+    var root = document.getElementById('backlog');
+    if (data === null) { root.appendChild(el('p', 'tw-empty', 'backlog.json を読み込めませんでした。書き方を確認してください。')); return; }
+    var items = (data && data.items) || [];
+    if (!items.length) { root.appendChild(el('p', 'tw-empty', 'まだストックはありません。')); return; }
+    var areas = [], byArea = {};
+    items.forEach(function (it) {
+      var a = it.area || 'その他';
+      if (!byArea[a]) { byArea[a] = []; areas.push(a); }
+      byArea[a].push(it);
+    });
+    var left = items.filter(function (it) { return it.status !== '済み'; });
+    var leftH = left.reduce(function (n, it) { return n + (+it.hours || 0); }, 0);
+    var total = el('p', 'bl-total');
+    total.appendChild(document.createTextNode('残り '));
+    total.appendChild(el('b', null, left.length + '件 / ' + hoursText(leftH)));
+    total.appendChild(document.createTextNode('（全' + items.length + '件）'));
+    root.appendChild(total);
+
+    areas.forEach(function (a, ai) {
+      var list = byArea[a].slice().sort(function (x, y) {
+        return (ST_ORDER[x.status] == null ? 1 : ST_ORDER[x.status]) - (ST_ORDER[y.status] == null ? 1 : ST_ORDER[y.status]);
+      });
+      var rest = list.filter(function (it) { return it.status !== '済み'; });
+      var restH = rest.reduce(function (n, it) { return n + (+it.hours || 0); }, 0);
+      var group = el('details', 'tw-month');
+      group.open = ai === 0;
+      var gs = el('summary', null, a);
+      gs.appendChild(el('span', 'tw-count', '残り ' + rest.length + '件 / ' + hoursText(restH)));
+      group.appendChild(gs);
+      var wrap = el('div', 'tw-days');
+      list.forEach(function (it) {
+        var st = it.status || '未着手';
+        var d = el('details', 'tw-day bl-item' + (st === '済み' ? ' is-done' : ''));
+        var s = el('summary');
+        s.appendChild(el('span', 'bl-st ' + (ST_CLASS[st] || ''), st));
+        s.appendChild(el('span', 'bl-text', it.text || ''));
+        if (it.kind) s.appendChild(el('span', 'bl-kind', it.kind));
+        if (it.hours) s.appendChild(el('span', 'tw-count', hoursText(+it.hours)));
+        d.appendChild(s);
+        var dos = it.do || [];
+        if (dos.length) {
+          var ul = el('ul', 'bl-do');
+          dos.forEach(function (t) { ul.appendChild(el('li', null, t)); });
+          d.appendChild(ul);
+        }
+        if (it.memo) d.appendChild(el('p', 'bl-memo', it.memo));
+        if (!dos.length && !it.memo) d.appendChild(el('p', 'bl-memo', 'やることはまだ書いていません。'));
+        wrap.appendChild(d);
+      });
+      group.appendChild(wrap);
+      root.appendChild(group);
+    });
   }
 
   function getJSON(url) {
     return fetch(url, { cache: 'no-store' }).then(function (res) { return res.json(); });
   }
   var doneLoad = getJSON('done.json').catch(function () { return null; });
+  // backlog.json が無いときは空として扱い、書き間違いのときだけ知らせる
+  fetch('backlog.json', { cache: 'no-store' })
+    .then(function (res) { return res.ok ? res.json() : { items: [] }; })
+    .then(showBacklog)
+    .catch(function () { showBacklog(null); });
 
   getJSON('plan.json')
     .then(function (data) { return doneLoad.then(function (done) { return [data, done]; }); })
     .then(function (pair) {
       var data = pair[0], doneDays = pair[1] || [];
       var weeks = data.weeks || [];
+      timetable = data.timetable || [];
+      showToday(doneDays);
       function inWeek(p, d) { return p.start <= d.date && d.date <= weekEnd(p.start); }
       var doneOf = function (p) { return doneDays.filter(function (d) { return inWeek(p, d); }); };
       section('months', data.months || [],
@@ -484,7 +620,6 @@ body::before {
         document.getElementById('weeks').appendChild(box);
       }
       if (pair[1] === null) document.getElementById('weeks').appendChild(el('p', 'tw-empty', 'done.json を読み込めませんでした。書き方を確認してください。'));
-      daily(data.daily);
     })
     .catch(function () {
       document.getElementById('months').appendChild(el('p', 'tw-empty', '計画表を読み込めませんでした。plan.json の書き方を確認してください。'));
