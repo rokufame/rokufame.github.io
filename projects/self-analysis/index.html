@@ -204,6 +204,8 @@ body { background: #f3eee4; }
 .deep time { font-size: 13px; color: var(--sub); }
 .deep .t { font-family: var(--serif); font-size: 1.1rem; }
 .deep .go { color: var(--accent); }
+.weekly a { grid-template-columns: 1.6em 7em 1fr auto; }
+.weekly .sw { width: 1.1em; height: 1.1em; border-radius: 50%; border: 1px solid var(--line); background-size: cover; background-position: center; align-self: center; }
 
 .updated { margin: 0; font-size: 12px; color: var(--sub); text-align: right; }
 
@@ -216,6 +218,10 @@ body { background: #f3eee4; }
   .shift, .fit { grid-template-columns: 1fr; }
   .shift .arrow { justify-self: center; transform: rotate(90deg); }
   .deep a { grid-template-columns: 1fr auto; gap: 0 12px; }
+  .weekly a { grid-template-columns: 1.6em 1fr auto; }
+  .weekly a time { grid-column: 2 / 3; }
+  .weekly a .t { grid-column: 2 / 3; }
+  .weekly a .go { grid-column: 3; grid-row: 1 / 3; }
   .deep .none { padding: 16px 0; border-bottom: 1px solid var(--line); color: var(--sub); }
 .deep time { grid-column: 1 / -1; }
   .chapter-h .en { display: none; }
@@ -276,6 +282,7 @@ body { background: #f3eee4; }
         <li><a href="#rules"><span class="num">07</span>決めていること</a></li>
         <li><a href="#questions"><span class="num">08</span>まだ答えが出ていない問い</a></li>
         <li><a href="#deep"><span class="num">09</span>深掘り</a></li>
+        <li><a href="#weekly"><span class="num">10</span>週ごとの考え</a></li>
       </ol>
     </nav>
 
@@ -383,6 +390,16 @@ body { background: #f3eee4; }
           <!-- entries:start（ここから entries:end までは自動で書き換わる。手で編集しない） -->
           <li class="none">まだ記事なし</li>
           <!-- entries:end -->
+        </ul>
+      </section>
+
+      <section class="chapter" id="weekly">
+        <div class="chapter-h"><span class="no">10</span><h2>週ごとの考え</h2><span class="en">Weekly</span></div>
+        <!-- 週ごとの考えは weeks/ に .md で書き、python3 tools/md2html.py を実行すると下の一覧が自動で更新される -->
+        <ul class="deep weekly">
+          <!-- weeks:start（ここから weeks:end までは自動で書き換わる。手で編集しない） -->
+          <li class="none">まだ記事なし</li>
+          <!-- weeks:end -->
         </ul>
       </section>
 
