@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<!-- md2html: このファイルは 2026-12-07.md から自動で作られた。直接編集しない -->
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>土台を作った週 | ろくふぁめ</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E🖋%3C/text%3E%3C/svg%3E">
+<style>
+/* ===== メニューバー（サイト共通。ここは触らない） ===== */
+
+:root {
+  color-scheme: dark;
+  --bg: #000;
+  --panel: #141414;
+  --line: #2a2a2a;
+  --text: #ececec;
+  --muted: #9a9a9a;
+  --accent: #8fd6ea;
+  --header-h: 56px;
+  box-sizing: border-box;
+  padding-top: env(safe-area-inset-top, 0px);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+html { scroll-padding-top: env(safe-area-inset-top, 0px); }
+*, *::before, *::after { box-sizing: inherit; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic UI", "Noto Sans JP", Meiryo, sans-serif;
+  line-height: 1.8;
+}
+body::before {
+  content: ""; position: fixed; inset: 0 0 auto; z-index: 20;
+  height: env(safe-area-inset-top, 0px); background: var(--bg);
+}
+
+/* ---- header ---- */
+.site-header {
+  position: sticky; top: env(safe-area-inset-top, 0px); z-index: 10;
+  background: var(--bg); border-bottom: 1px solid var(--line);
+}
+.bar {
+  max-width: 1080px; margin: 0 auto; padding: 0 20px;
+  height: var(--header-h); display: flex; align-items: center; justify-content: space-between;
+}
+.site-name {
+  color: var(--text); text-decoration: none;
+  font-size: 1.15rem; font-weight: 700; letter-spacing: .02em;
+}
+.nav { display: flex; align-items: center; gap: 4px; margin: 0; padding: 0; list-style: none; }
+.nav > li { position: relative; }
+.nav a, .nav button {
+  display: block; padding: 8px 12px; border-radius: 6px;
+  font: inherit; font-size: .95rem; color: var(--muted);
+  background: var(--bg); border: 0; cursor: pointer; text-decoration: none;
+}
+.nav a:hover, .nav button:hover, .nav button[aria-expanded="true"] { color: var(--text); }
+.nav a:focus-visible, .nav button:focus-visible, .site-name:focus-visible, .menu-toggle:focus-visible {
+  outline: 2px solid var(--accent); outline-offset: 2px;
+}
+.nav button::after {
+  content: ""; display: inline-block; margin-left: 8px; vertical-align: 2px;
+  width: 6px; height: 6px; border-right: 1.5px solid currentColor; border-bottom: 1.5px solid currentColor;
+  transform: rotate(45deg); transition: transform .15s;
+}
+.nav button[aria-expanded="true"]::after { transform: rotate(225deg); vertical-align: -1px; }
+.has-drop { display: flex; align-items: center; }
+.has-drop > a { padding-right: 4px; }
+.nav .drop-toggle { padding: 8px 10px 8px 2px; }
+.nav .drop-toggle::after { margin-left: 0; }
+.nav .settings::after { content: none; }
+
+.dropdown {
+  position: absolute; top: calc(100% + 6px); left: 0; min-width: 190px;
+  margin: 0; padding: 6px; list-style: none;
+  background: var(--panel); border: 1px solid var(--line); border-radius: 8px;
+  display: none;
+}
+.dropdown.right { left: auto; right: 0; }
+.has-drop.open > .dropdown { display: block; }
+.dropdown a { color: var(--text); background: transparent; }
+.dropdown a:hover { background: #222; }
+.nav .settings {
+  display: flex; align-items: center; justify-content: center;
+  width: 36px; height: 36px; padding: 0; margin-left: 8px;
+  color: var(--muted); border: 1px solid var(--line);
+}
+.nav .settings svg { width: 18px; height: 18px; }
+.nav .settings:hover { color: var(--text); }
+.nav .settings:hover { border-color: var(--accent); }
+
+.menu-toggle { display: none; }
+
+/* ---- mobile ---- */
+@media (max-width: 760px) {
+  .menu-toggle {
+    display: block; background: var(--bg); border: 1px solid var(--line); color: var(--text);
+    padding: 6px 12px; border-radius: 6px; font: inherit; font-size: .9rem; cursor: pointer;
+  }
+  .nav {
+    display: none; position: absolute; left: 0; right: 0; top: var(--header-h);
+    flex-direction: column; align-items: stretch; gap: 0; padding: 8px 20px 16px;
+    background: var(--bg); border-bottom: 1px solid var(--line);
+  }
+  .site-header.menu-open .nav { display: flex; }
+  .nav > li { width: 100%; }
+  .nav a, .nav button { width: 100%; text-align: left; padding: 12px 8px; }
+  .has-drop { flex-wrap: wrap; }
+  .has-drop > a { flex: 1; width: auto; padding-right: 8px; }
+  .nav .drop-toggle { width: 48px; padding: 12px 0; text-align: center; }
+  .has-drop > .dropdown { width: 100%; }
+  .dropdown, .dropdown.right { position: static; border: 0; padding: 0 0 0 12px; background: none; }
+  .nav .settings { margin: 8px 0 0; width: 100%; }
+}
+
+
+
+.nav a[aria-current="page"] { color: var(--text); }
+
+/* ===== ここから下はこのページだけのデザイン ===== */
+body { background: #f3eee4; }
+.en-page {
+  color-scheme: light;
+  --ink: #2b2622; --sub: #7a6f64; --line: #ddd3c3; --accent: #9a4a2f; --paper: #fbf8f2;
+  --serif: "Hiragino Mincho ProN", "Yu Mincho", "YuMincho", "Noto Serif JP", serif;
+  max-width: 700px; margin: 0 auto; padding: 40px 24px 160px;
+  color: var(--ink); font-family: var(--serif); font-size: 17px; line-height: 2.1;
+}
+.en-page a { color: var(--accent); }
+.crumb { margin: 0 0 56px; font-size: 13px; color: var(--sub); font-family: "Hiragino Sans", "Noto Sans JP", sans-serif; }
+.crumb a { text-decoration: none; }
+.en-page time { display: block; font-size: 13px; color: var(--sub); letter-spacing: .1em; }
+.en-page h1 { margin: 4px 0 40px; font-size: clamp(1.8rem, 5vw, 2.4rem); font-weight: 600; line-height: 1.5; }
+.en-page h2 { margin: 48px 0 12px; font-size: 1.25rem; font-weight: 600; }
+.en-page h2::before { content: "― "; color: var(--accent); }
+.en-page p { margin: 0 0 1.2em; }
+.found { margin: 48px 0 0; padding: 20px 24px; background: var(--paper); border-left: 3px solid var(--accent); }
+.found p:last-child { margin: 0; }
+.found b, .found strong { display: block; font-size: 12px; letter-spacing: .3em; color: var(--accent); font-weight: 400; }
+.found p { margin: 0; }
+.en-page .back { margin: 64px 0 0; font-size: 14px; }
+.en-page ul, .en-page ol { margin: 0 0 1.2em; padding-left: 1.4em; }
+.en-page blockquote { margin: 0 0 1.2em; padding: 4px 20px; border-left: 2px solid var(--line); color: var(--sub); }
+.en-page code { padding: 1px 5px; background: var(--paper); font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: .85em; }
+.en-page pre { margin: 0 0 1.2em; padding: 14px 16px; overflow-x: auto; background: var(--paper); border: 1px solid var(--line); line-height: 1.6; }
+.en-page pre code { padding: 0; }
+.en-page table { width: 100%; margin: 0 0 1.2em; border-collapse: collapse; font-size: 15px; }
+.en-page th, .en-page td { padding: 6px 10px; border: 1px solid var(--line); text-align: left; }
+.en-page img { max-width: 100%; }
+.en-page .mood { margin: -24px 0 40px; font-size: 14px; color: var(--sub); letter-spacing: .1em; }
+/* ===== その週の背景（.md の bg・tone・accent から自動で入る） ===== */
+body { background: linear-gradient(160deg, #1f2a38, #0c1016); background-attachment: fixed; }
+.en-page { color-scheme: dark; --ink: #ece7df; --sub: #b9b0a5; --line: rgba(255,255,255,.2); --accent: #e3b38f; --paper: rgba(0,0,0,.35); }
+</style>
+</head>
+<body>
+
+<header class="site-header" id="siteHeader">
+  <div class="bar">
+    <a class="site-name" href="../../../index.html">ろくふぁめ</a>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="mainNav">メニュー</button>
+    <ul class="nav" id="mainNav">
+      <li><a href="../../../about.html">About</a></li>
+      <li><a href="../../../future.html">Future</a></li>
+      <li><a href="../../../notes/index.html">Notes</a></li>
+      <li><a href="../../../tsubuyaki/index.html">Tsubuyaki</a></li>
+      <li><a href="../../../plan/index.html">Plan</a></li>
+      <li><a href="../../../lab/index.html">Lab</a></li>
+      <li><a href="../../../projects.html" aria-current="page">Projects</a></li>
+      <li class="has-drop">
+        <a href="../../../link.html">Link</a>
+        <button type="button" class="drop-toggle" aria-label="Linkのメニューを開く" aria-expanded="false" aria-haspopup="true"></button>
+        <ul class="dropdown right">
+          <li><a href="https://github.com/rokufame" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+          <li><a href="https://x.com/rokufame" target="_blank" rel="noopener noreferrer">X</a></li>
+        </ul>
+      </li>
+      <li>
+        <button type="button" class="settings" aria-label="サイト設定" title="サイト設定">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+        </button>
+      </li>
+    </ul>
+  </div>
+</header>
+
+<main class="en-page">
+  <p class="crumb"><a href="../../../projects.html">Projects</a> / <a href="../index.html">自己分析</a> / 週ごとの考え</p>
+  <article>
+    <time datetime="2026-12-07">2026年 12/7（月）〜 12/13（日）</time>
+    <h1>土台を作った週</h1>
+    <p class="mood">焦り、比較、それでも手は動いた</p>
+
+    <!--
+      週ごとの考えのひな形（tools/md2html.py が使う）。記事は .md で書くので、ここは見た目を変えたいときだけ触る。
+      二重の波かっこで囲んだ title・period・mood・content が記事の中身に、week_style がその週の背景に置き換わる。
+    -->
+<h2>この週の位置</h2>
+<p>12月は「学習を高負荷で回して、下地があることを証明する」月。X は 12/5 から休み、SNS で培ってきたものを、学習の形に変える期間にしている。この週は、その一週目にあたる。</p>
+<h2>月曜（12/7）：手を広げた日</h2>
+<ul>
+<li>月目標を Plan ページに置いた。週の目標は、あえて多めに立てて負荷をかけ、翌週に持ち越さないと決めた</li>
+<li>通信制大学のデータサイエンスの講義が難しく、Kaggle の Titanic に手をつけた。R で講義資料を読み解きながら、初提出は「女性は生存、男性は死亡」という単純な予測で 0.766。上位の人たちがすごすぎて、自分がかすむと感じた</li>
+<li>数学に比べて、<strong>実装力が足りない</strong>ことに気づいた</li>
+<li>「資格だけでなく、実際に何か作るべき」と考え、自作OSから始める方向を考えた。Cコンパイラは基礎の深さ、OSは応用の幅。手元には FPGA ボードと、コンピュータアーキテクチャの教科書がある。最終的には、自作パソコンを作ってみたい。ただ、今は吸収する時期</li>
+<li>12/2 に受けた応用情報の結果待ち。受かっていたら、後期に高度試験（エンベデッドシステム）を受けてみるかもしれない</li>
+</ul>
+<h2>火曜（12/8）：物差しを決めた日</h2>
+<ul>
+<li>他人との違いは、<strong>人格ではなく技術で見せる</strong>と決めた</li>
+<li>技術の物差しは「読める本が増えたか」「知識が段々積み上がっているか」。他人に見えなくても構わない</li>
+<li>独学は、大学と違って自分の立ち位置や理解の深まりが分からないのがつらい。だから、<strong>進み具合を測る指標を自分で作る</strong>ことにした</li>
+</ul>
+<h2>水曜（12/9）：家と実験室を分けた日</h2>
+<ul>
+<li>ブログを「<strong>家</strong>」（拠点）、GitHub を「<strong>実験室</strong>」と位置づけた</li>
+<li>GitHub のプロフィールREADME「Rokufame's Lab」を作り、家へのリンクを置いた。ミステリアスで、自分らしく</li>
+<li>実験室のリポジトリを作り、最初の実験として DNS キャッシュ（dig google.com）を README だけの小さな形で置いた。実験ごとにリポジトリを分けず、一つのリポジトリに実験ごとのフォルダで置く</li>
+<li>扱う技術はまだ決まっていない。いろいろ触れたいが、散らかりすぎると後で困る</li>
+</ul>
+<h2>木曜（12/10）：やり直しを選んだ日</h2>
+<ul>
+<li>TOEFL の単語集は、知らない単語が3割ほどあって難しかった。見栄を張らず、スタサプで<strong>土台からやり直す</strong>ことにした</li>
+<li>数学の土台として、青チャートの総合演習にも手をつけた</li>
+<li>Projects の英語ページを、TOEFL と技術英語の二つに分けた。この二つは別の問題だと気づいた</li>
+<li>週に一度、この振り返りを書く習慣を始めた。自分は移り変わりが大きいので、残しておくと後で面白いはず</li>
+</ul>
+<h2>金曜（12/11）：作った日、そして人のことを考えた日</h2>
+<p><strong>勉強</strong></p>
+<ul>
+<li>シプサ『計算理論の基礎』0章の演習を一通り解き、間違いを直した。空集合 ∅ と空列 ε、べき集合の要素は集合であること、0.10 の「0 で割っている」誤り、0.11 の帰納法が k=1 で壊れること</li>
+<li>AI技術応用は二回分。探索（最適探索、A*、許容的ヒューリスティック）と、ゲーム木（ミニマックス法、αβ法）。確認テストはどちらも、間違いを直して8点。g(n) と h(n) を取り違え、「誤っているもの」を選ぶ問題で正しい文を選んでしまう、という癖が見えた</li>
+<li>学び方を決めた。<strong>午前に新しいことを入れ、午後に何も見ずに思い出し、翌朝もう一度</strong>。読み返すより、思い出すほうが残る</li>
+<li>週は6日で回すことにした。土曜も講義を入れ、休みは日曜だけ</li>
+</ul>
+<p><strong>仕組み</strong></p>
+<ul>
+<li>1限90分×7限の時間割を作った</li>
+<li>Plan を作り直した。毎日の計画は固定ではなく、その日の朝に決める。計画と Done を一日の記録にまとめ、やりたい学習は「ストック」に時間の見積もりと一緒に貯めて、週末に選ぶ</li>
+<li>手で書く JSON のカンマ抜けで、つぶやきが表示されなくなっていた。commit の前に JSON を確かめる仕組みを作った</li>
+<li>自己分析のページに、週ごとの考え（このページ）と、精神の分析を置く場所を作った</li>
+<li>ブログで大学名を出さないこと、過去の履歴にも残っていないことを確かめた</li>
+</ul>
+<p><strong>人</strong></p>
+<ul>
+<li>X だけでは連絡の手段として心もとないと思い、ブログに<strong>連絡の入口</strong>を作った。公開の掲示板（GitHub Discussions）と、非公開のフォーム。GitHub のプロフィールにも置いた</li>
+<li>「人の基盤（相談できる相手）」が、いまの自分にとって一番重い課題かもしれない、と言葉にした。数を増やせば、まともでない人に当たることもある。だから、<strong>一人と深くより、何人かと浅く。人目のある場から。急がない</strong></li>
+<li>ブランディングや所属は、自分の首を絞めることがある。所属は「名乗るもの」ではなく「いま居る場所」くらいに軽く持つ。組織が人を受け入れるときは「新参者に覚えさせる」か「古参が耐える」になりやすく、文化を言葉にできる人も、それを通せる政治力を持つ人も限られる</li>
+<li>X で、いろいろな人の投稿を見た。大学4年で「誇らしい孤立は、ただの未経験だった」と気づいた人の投稿が効いた。知らない人が試験に落ちた投稿を見て、自分も揺らいだ。活動的に見える院生が、締切前に泣きながら研究していた。アドベントカレンダーは、同じ数人が何日も埋めていた。<strong>発信している人は一部で、その人たちも完璧ではない</strong></li>
+<li>「普通の人なら一通りできること」という言葉に引っかかった。他の人ができていることができないのは、辛い。でも、だからこそ独自の路線を行けている</li>
+<li>毎日誰かと顔を合わせる人と違って、いまの生活には「自動で人に会う仕組み」がない。それは性格ではなく、生活の構造の違い</li>
+<li>内閣府の調査では、孤独を感じることがある人は全体の4割弱。20代はその中でも高い。<strong>自分だけではない</strong></li>
+<li>研究者に必要なものの一つは、人とつながっていること。ただし似た者同士では意味がない。考え方は違っていい、敬意と目的は共有している、という人たち</li>
+</ul>
+<p><strong>ほかに考えたこと</strong></p>
+<ul>
+<li>大器晩成型は、選抜のタイミングで不利になりやすい。でも、院試のように途中でやり直せる選抜もある</li>
+<li>藤井聡太さんは例外中の例外で、成功者の物語は後から作られやすい</li>
+<li>専門知識があっても、分かりやすく伝えられる人は少ない（知識の呪い）。学んだばかりの人のほうが、説明はうまいことがある</li>
+<li>高度試験は、院試にはほぼ効かない。やるなら、やりたいから取る</li>
+<li>考えないようにすると、かえって考えてしまう。だから、<strong>人のことを考えるのは夜の決まった時間にまとめる</strong></li>
+<li>今日の自分は、話題がカットで切り替わり続ける、シャフトのような一日だった</li>
+</ul>
+<h2>考えたこと</h2>
+<p>この週、いちばん多く手を動かしたのは、勉強そのものより、<strong>勉強を回すための仕組み</strong>だった。計画、記録、指標、連絡の入口。独学でいちばんつらいのは「自分がどこにいるか分からない」ことで、それを外から見える形にしようとしていた。</p>
+<p>12/2 に、「周りがどうであれ積み上げられる核を作りたくて、情報系を選んだ」と書いていた。同じ日に「自分が崩れてまで相手を支える必要はない」とも書いた。あの時は、<strong>一人で立つために距離を取る</strong>話だった。</p>
+<p>今週の金曜は、その核を守ったまま、<strong>人とつながる口を開けた</strong>。一人で立つことと、人とつながることは、反対ではなかった。</p>
+<p>一方で、比べる時間が長かった。他人の投稿を見て、揺れて、考えて、また次の投稿を見た。比べて分かったのは、「みんなできている」は思い込みで、できていない人も、完璧でない人も、たくさんいるということだった。</p>
+<h2>残ったこと</h2>
+<ul>
+<li>計画に対して、勉強の量はまだ足りていない。仕組みづくりと考えごとに、勉強の時間が押し出された日があった。講義を「何より先に」と決めていたのに、後回しになった日もあった</li>
+<li>人の基盤は、入口を作っただけで、まだ誰も来ていない</li>
+<li>他人と自分を比べる時間が長かった</li>
+<li>勉強した内容が、記憶に残りにくいと感じている</li>
+</ul>
+<h2>来週へ</h2>
+<p>作る週は終わり。来週は<strong>回す週</strong>にする。</p>
+<ul>
+<li>毎朝 plan を書き、夜に Done を埋める。日曜に一週間を見て、ストックから次の週を選ぶ</li>
+<li>午前に新しいことを入れ、午後に思い出して使う</li>
+<li>講義は、その日の計画に必ず入れる</li>
+<li>人のことを考えるのは、夜の決まった時間にまとめる</li>
+<li>研究会や勉強会を一つ探す</li>
+</ul>
+<div class="found">
+<p><strong>気づき</strong>
+一人で立つための核と、人とつながる口は、両方あっていい。今週は、その口を開けた。</p>
+</div>
+
+  </article>
+  <p class="back"><a href="../index.html#weekly">← 自己分析のまとめに戻る</a></p>
+</main>
+
+<script>
+
+(function () {
+  var header = document.getElementById('siteHeader');
+  var toggle = header.querySelector('.menu-toggle');
+  var drops = header.querySelectorAll('.has-drop');
+
+  function closeAll(except) {
+    drops.forEach(function (li) {
+      if (li === except) return;
+      li.classList.remove('open');
+      li.querySelector('button').setAttribute('aria-expanded', 'false');
+    });
+  }
+
+  drops.forEach(function (li) {
+    var btn = li.querySelector('button');
+    btn.addEventListener('click', function (e) {
+      e.stopPropagation();
+      var open = !li.classList.contains('open');
+      closeAll(li);
+      li.classList.toggle('open', open);
+      btn.setAttribute('aria-expanded', String(open));
+    });
+  });
+
+  toggle.addEventListener('click', function () {
+    var open = !header.classList.contains('menu-open');
+    header.classList.toggle('menu-open', open);
+    toggle.setAttribute('aria-expanded', String(open));
+  });
+
+  document.addEventListener('click', function () { closeAll(null); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeAll(null); });
+})();
+</script>
+
+</body>
+</html>

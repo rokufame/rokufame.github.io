@@ -10,6 +10,15 @@ AtCoder のまとめ記事と自己分析の深掘り記事は Markdown で書�
 
 記事を消すときは `.md` を消してから同じスクリプトを実行すると、`.html` と一覧からも消える。
 
+## 週ごとの考え（自己分析）
+
+`projects/self-analysis/weeks/` に 1 週 1 ファイルで書く。
+
+1. `weeks/_example.md` をコピーして、その週の月曜の日付で `2026-12-07.md` のような名前にする
+2. 先頭の `---` の中で、その週の背景を決める（`bg`・`tone`・`accent`・`mood`。書き方は `_example.md` の中）
+3. 背景に写真を使うなら、`weeks/` に置いて `bg: ファイル名.jpg` と書く
+4. `python3 tools/md2html.py` を実行すると、ページと自己分析のページの一覧ができる
+
 `.nojekyll` は GitHub Pages に Jekyll を使わせないためのファイル（`.md` が勝手に変換されるのを防ぐ）。
 
 ## 読書

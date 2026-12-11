@@ -9,7 +9,8 @@
      （見た目はそのフォルダの _template.html を使う）
   2. 記事の一覧を更新する
        AtCoder  … projects/atcoder/articles.json
-       自己分析 … projects/self-analysis/index.html の「深掘り」
+       自己分析 … projects/self-analysis/index.html の「深掘り」と「週ごとの考え」
+     週ごとの考え（projects/self-analysis/weeks/）は、.md の bg・tone・accent でページの背景も決まる
   3. 読書（projects/reading/）の本ごとのページ・章のページ・本棚を作る
   4. .md を消した記事の .html も消す（このスクリプトが作った .html だけ）
 
@@ -34,6 +35,7 @@ MARK = "<!-- md2html: このファイルは {src} から自動で作られた。
 FOLDERS = {
     "atcoder": ROOT / "projects/atcoder/articles",
     "self": ROOT / "projects/self-analysis/entries",
+    "weeks": ROOT / "projects/self-analysis/weeks",
 }
 
 
@@ -177,6 +179,111 @@ def update_self_list(articles):
     print(f"  更新  {path.relative_to(ROOT)}（{len(articles)} 件）")
 
 
+# ---------------------------------------------------------------- 週ごとの考え（projects/self-analysis/weeks/）
+IMAGE_EXT = (".jpg", ".jpeg", ".png", ".gif", ".webp")
+WEEKDAY = "月火水木金土日"
+
+
+def clean_css(v):
+    """背景の指定から、HTML や CSS を壊す文字を取り除く"""
+    return re.sub(r"[<>{};\\]", "", v).strip()
+
+
+def week_bg(meta):
+    """(CSS の background の値, 画像かどうか)"""
+    bg = meta.get("bg", "").strip()
+    if bg.lower().endswith(IMAGE_EXT):
+        return f'url("{clean_css(bg).replace(chr(34), "")}") center / cover', True
+    return clean_css(bg), False
+
+
+def week_style(meta):
+    bg, is_img = week_bg(meta)
+    tone = meta.get("tone", "dark" if is_img else "light").lower()
+    accent = clean_css(meta.get("accent", ""))
+    css = []
+    if bg:
+        if is_img:  # 写真の上でも字が読めるように、少し暗くする
+            css.append(f"body {{ background: linear-gradient(rgba(0,0,0,.5), rgba(0,0,0,.5)), {bg}; background-attachment: fixed; }}")
+        else:
+            css.append(f"body {{ background: {bg}; background-attachment: fixed; }}")
+    if tone == "dark":
+        css.append(".en-page { color-scheme: dark; --ink: #ece7df; --sub: #b9b0a5; "
+                   "--line: rgba(255,255,255,.2); --accent: #e3b38f; --paper: rgba(0,0,0,.35); }")
+    elif bg:
+        css.append(".en-page { --paper: rgba(255,255,255,.55); }")
+    if accent:
+        css.append(f".en-page {{ --accent: {accent}; }}")
+    return "\n".join(css)
+
+
+def week_period(start):
+    import datetime
+    try:
+        d = datetime.date.fromisoformat(start)
+    except ValueError:
+        return start
+    e = d + datetime.timedelta(days=6)
+    return f"{d.year}年 {d.month}/{d.day}（{WEEKDAY[d.weekday()]}）〜 {e.month}/{e.day}（{WEEKDAY[e.weekday()]}）"
+
+
+def build_weeks():
+    folder = FOLDERS["weeks"]
+    template = (folder / "_template.html").read_text(encoding="utf-8")
+    weeks = []
+    for md_path in sorted(folder.glob("*.md")):
+        if md_path.name.startswith("_"):
+            continue
+        meta, body = read_article(md_path)
+        mood = meta.get("mood", "")
+        page = (
+            template.replace("{{title}}", html.escape(meta["title"]))
+            .replace("{{date}}", html.escape(meta["date"]))
+            .replace("{{period}}", html.escape(week_period(meta["date"])))
+            .replace("{{mood}}", f'<p class="mood">{html.escape(mood)}</p>' if mood else "")
+            .replace("{{week_style}}", week_style(meta))
+            .replace("{{content}}", to_html(body))
+        )
+        out = md_path.with_suffix(".html")
+        write_generated(out, page, md_path.name)
+        weeks.append({**meta, "file": out.name})
+    remove_orphans(folder)
+    warn_big_images(folder)
+    weeks.sort(key=lambda a: a["date"], reverse=True)
+    return weeks
+
+
+def update_weeks_list(weeks):
+    path = ROOT / "projects/self-analysis/index.html"
+    page = path.read_text(encoding="utf-8")
+    if weeks:
+        rows = []
+        for w in weeks:
+            bg, is_img = week_bg(w)
+            if is_img:
+                bg = bg.replace('url("', 'url("weeks/', 1)
+            sw = f' style="background: {html.escape(bg)}"' if bg else ""
+            rows.append(
+                f'          <li><a href="weeks/{w["file"]}"><span class="sw"{sw} aria-hidden="true"></span>'
+                f'<time datetime="{html.escape(w["date"])}">{html.escape(w["date"])}</time>'
+                f'<span class="t">{html.escape(w["title"])}</span><span class="go" aria-hidden="true">→</span></a></li>'
+            )
+        items = "\n".join(rows)
+    else:
+        items = '          <li class="none">まだ記事なし</li>'
+    new, n = re.subn(
+        r"(<!-- weeks:start[^>]*-->\n).*?(\n\s*<!-- weeks:end -->)",
+        lambda m: m.group(1) + items + m.group(2),
+        page,
+        flags=re.S,
+    )
+    if not n:
+        print("  ！ projects/self-analysis/index.html に <!-- weeks:start --> が見つからないので一覧は更新しなかった")
+        return
+    path.write_text(new, encoding="utf-8")
+    print(f"  更新  {path.relative_to(ROOT)}（週ごとの考え {len(weeks)} 件）")
+
+
 # ---------------------------------------------------------------- 3. 読書
 READING = ROOT / "projects/reading"
 STATUS_CLASS = {"読書中": "reading", "読了": "done"}
@@ -301,6 +408,8 @@ def main():
     update_atcoder_list(build_folder(FOLDERS["atcoder"]))
     print("自己分析 深掘り")
     update_self_list(build_folder(FOLDERS["self"]))
+    print("自己分析 週ごとの考え")
+    update_weeks_list(build_weeks())
     print("読書")
     build_reading()
     print("完了")
