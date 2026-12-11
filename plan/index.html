@@ -223,6 +223,24 @@ body::before {
 .pl-review::before { content: "ふりかえり："; color: var(--text); }
 .pl-past > summary { padding: 14px 0; cursor: pointer; color: var(--muted); }
 .pl-past > summary:hover { color: var(--accent); }
+.pl-note { margin: 0 0 12px; color: var(--muted); font-size: .9rem; }
+.pl-done { margin: 12px 0 0; padding: 4px 0 0; border-top: 1px dashed var(--line); }
+.pl-done > summary { padding: 10px 0; cursor: pointer; color: var(--muted); list-style: none; display: flex; gap: 12px; }
+.pl-done > summary::-webkit-details-marker { display: none; }
+.pl-done > summary:hover { color: var(--accent); }
+.pl-done .tw-day:first-child { border-top: 0; }
+.pl-table { width: 100%; border-collapse: collapse; }
+.pl-table td { padding: 10px 8px; border-bottom: 1px solid var(--line); vertical-align: top; overflow-wrap: anywhere; }
+.pl-table tr:last-child td { border-bottom: 0; }
+.pl-table .pl-slot { width: 5.5em; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; color: #fff; font-weight: 700; white-space: nowrap; }
+.pl-table .pl-time { width: 9em; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; color: var(--muted); white-space: nowrap; }
+.pl-table tr.rest td { color: var(--muted); font-weight: 400; }
+@media (max-width: 760px) {
+  .pl-card { padding: 16px; }
+  .pl-table td { display: block; width: auto; padding: 0; border: 0; }
+  .pl-table tr { display: block; padding: 10px 0; border-bottom: 1px solid var(--line); }
+  .pl-table tr:last-child { border-bottom: 0; }
+}
 </style>
 </head>
 <body>
@@ -236,7 +254,6 @@ body::before {
       <li><a href="../future.html">Future</a></li>
       <li><a href="../notes/index.html">Notes</a></li>
       <li><a href="../tsubuyaki/index.html">Tsubuyaki</a></li>
-      <li><a href="../done/index.html">Done</a></li>
       <li><a href="../plan/index.html" aria-current="page">Plan</a></li>
       <li><a href="../lab/index.html">Lab</a></li>
       <li><a href="../projects.html">Projects</a></li>
@@ -259,8 +276,8 @@ body::before {
 
 <main class="about">
   <h1>Plan</h1>
-  <p>＊1週間と1か月ごとの目標を置く、計画表です。</p>
-  <!-- 目標は plan.json に追加する。書き方は plan.json の先頭の "howto" を参照 -->
+  <p>＊1か月・1週間ごとの目標、毎日の時間割、その日にやりきったこと（Done）をまとめた計画表です。</p>
+  <!-- 目標と時間割は plan.json、その日にやったことは done.json に追加する -->
   <section class="pl-section">
     <h2>月の目標</h2>
     <div id="months"></div>
@@ -268,6 +285,10 @@ body::before {
   <section class="pl-section">
     <h2>週の目標</h2>
     <div id="weeks"></div>
+  </section>
+  <section class="pl-section">
+    <h2>毎日の計画</h2>
+    <div id="daily"></div>
   </section>
 </main>
 
@@ -332,7 +353,7 @@ body::before {
     return (d.getMonth() + 1) + '/' + d.getDate() + '（' + WEEK[d.getDay()] + '）';
   }
 
-  function card(label, goals, review, state) {
+  function card(label, goals, review, state, doneDays) {
     var c = el('div', 'pl-card' + (state === 'now' ? ' now' : ''));
     var h = el('div', 'pl-head');
     h.appendChild(el('span', 'pl-label', label));
@@ -352,10 +373,39 @@ body::before {
       c.appendChild(el('p', 'tw-empty', 'まだ目標はありません。'));
     }
     if (review) c.appendChild(el('p', 'pl-review', review));
+    if (doneDays) c.appendChild(doneBlock(doneDays, state === 'now'));
     return c;
   }
 
-  function section(rootId, list, keyOf, rangeOf, labelOf, emptyText) {
+  // Done：日ごとの記録を <details> で並べる（新しい日が上）
+  function dayEntry(d, open) {
+    var items = d.items || [];
+    var w = WEEK[new Date(d.date + 'T00:00').getDay()];
+    var day = el('details', 'tw-day');
+    day.open = open;
+    var ds = el('summary', null, md(d.date).replace(/（.）$/, '') + '（' + w + '）');
+    ds.appendChild(el('span', 'tw-count', items.length + '件'));
+    day.appendChild(ds);
+    var ul = el('ul', 'dn-list');
+    items.forEach(function (t) { ul.appendChild(el('li', null, t)); });
+    day.appendChild(ul);
+    if (d.memo) day.appendChild(el('p', 'dn-memo', d.memo));
+    return day;
+  }
+  function doneBlock(days, openFirst) {
+    var box = el('details', 'pl-done');
+    var total = days.reduce(function (n, d) { return n + (d.items || []).length; }, 0);
+    var sum = el('summary', null, 'この週のDone');
+    sum.appendChild(el('span', 'tw-count', days.length + '日 / ' + total + '件'));
+    box.appendChild(sum);
+    box.open = openFirst && days.length > 0;
+    if (!days.length) box.appendChild(el('p', 'tw-empty', 'まだ記録はありません。'));
+    days.slice().sort(function (a, b) { return b.date.localeCompare(a.date); })
+      .forEach(function (d, i) { box.appendChild(dayEntry(d, openFirst && i === 0)); });
+    return box;
+  }
+
+  function section(rootId, list, keyOf, rangeOf, labelOf, emptyText, doneOf) {
     var root = document.getElementById(rootId);
     if (!list.length) { root.appendChild(el('p', 'tw-empty', emptyText)); return; }
     list.sort(function (a, b) { return keyOf(a).localeCompare(keyOf(b)); });
@@ -367,20 +417,52 @@ body::before {
     current.forEach(function (p) {
       var r = rangeOf(p);
       var state = r[0] <= today ? 'now' : 'next';
-      root.appendChild(card(labelOf(p), p.goals || [], p.review, state));
+      root.appendChild(card(labelOf(p), p.goals || [], p.review, state, doneOf && doneOf(p)));
     });
     if (!current.length) root.appendChild(el('p', 'tw-empty', 'いまの計画はまだありません。'));
     if (past.length) {
       var d = el('details', 'pl-past');
       d.appendChild(el('summary', null, '過去の計画（' + past.length + '件）'));
-      past.reverse().forEach(function (p) { d.appendChild(card(labelOf(p), p.goals || [], p.review, 'past')); });
+      past.reverse().forEach(function (p) { d.appendChild(card(labelOf(p), p.goals || [], p.review, 'past', doneOf && doneOf(p))); });
       root.appendChild(d);
     }
   }
 
-  fetch('plan.json', { cache: 'no-store' })
-    .then(function (res) { return res.json(); })
-    .then(function (data) {
+  // 毎日の計画：時間割（daily.slots）を表にする。rest: true の行は休憩として薄く表示
+  function daily(d) {
+    var root = document.getElementById('daily');
+    if (!d || !d.slots || !d.slots.length) { root.appendChild(el('p', 'tw-empty', 'まだ毎日の計画はありません。')); return; }
+    var c = el('div', 'pl-card');
+    if (d.title) {
+      var h = el('div', 'pl-head');
+      h.appendChild(el('span', 'pl-label', d.title));
+      c.appendChild(h);
+    }
+    if (d.note) c.appendChild(el('p', 'pl-note', d.note));
+    var table = el('table', 'pl-table'), tbody = el('tbody');
+    d.slots.forEach(function (s) {
+      var tr = el('tr', s.rest ? 'rest' : null);
+      tr.appendChild(el('td', 'pl-slot', s.slot));
+      tr.appendChild(el('td', 'pl-time', s.time));
+      tr.appendChild(el('td', null, s.text));
+      tbody.appendChild(tr);
+    });
+    table.appendChild(tbody); c.appendChild(table);
+    root.appendChild(c);
+  }
+
+  function getJSON(url) {
+    return fetch(url, { cache: 'no-store' }).then(function (res) { return res.json(); });
+  }
+  var doneLoad = getJSON('done.json').catch(function () { return null; });
+
+  getJSON('plan.json')
+    .then(function (data) { return doneLoad.then(function (done) { return [data, done]; }); })
+    .then(function (pair) {
+      var data = pair[0], doneDays = pair[1] || [];
+      var weeks = data.weeks || [];
+      function inWeek(p, d) { return p.start <= d.date && d.date <= weekEnd(p.start); }
+      var doneOf = function (p) { return doneDays.filter(function (d) { return inWeek(p, d); }); };
       section('months', data.months || [],
         function (p) { return p.month; },
         function (p) {
@@ -393,7 +475,16 @@ body::before {
         function (p) { return p.start; },
         function (p) { return [p.start, weekEnd(p.start)]; },
         function (p) { return md(p.start) + ' 〜 ' + md(weekEnd(p.start)); },
-        'まだ週の目標はありません。');
+        'まだ週の目標はありません。', doneOf);
+      // どの週にも入らない日の Done は、週の目標の下にまとめる
+      var loose = doneDays.filter(function (d) { return !weeks.some(function (p) { return inWeek(p, d); }); });
+      if (loose.length) {
+        var box = doneBlock(loose, false);
+        box.querySelector('summary').firstChild.textContent = '週の目標に入らない日のDone';
+        document.getElementById('weeks').appendChild(box);
+      }
+      if (pair[1] === null) document.getElementById('weeks').appendChild(el('p', 'tw-empty', 'done.json を読み込めませんでした。書き方を確認してください。'));
+      daily(data.daily);
     })
     .catch(function () {
       document.getElementById('months').appendChild(el('p', 'tw-empty', '計画表を読み込めませんでした。plan.json の書き方を確認してください。'));
