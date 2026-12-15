@@ -11,7 +11,7 @@
        AtCoder  … projects/atcoder/articles.json
        自己分析 … projects/self-analysis/index.html の「深掘り」と「週ごとの考え」
      週ごとの考え（projects/self-analysis/weeks/）は、.md の bg・tone・accent でページの背景も決まる
-  3. 読書（projects/reading/）の本ごとのページ・章のページ・本棚を作る
+  3. 読書（books/）の本ごとのページ・章のページ・本棚を作る
   4. .md を消した記事の .html も消す（このスクリプトが作った .html だけ）
 
 「_」で始まるファイル（_template.html, _example.md）は記事として扱わない。
@@ -285,7 +285,7 @@ def update_weeks_list(weeks):
 
 
 # ---------------------------------------------------------------- 3. 読書
-READING = ROOT / "projects/reading"
+READING = ROOT / "books"
 STATUS_CLASS = {"読書中": "reading", "読了": "done"}
 STATUS_ORDER = {"読書中": 0, "読了": 1}
 
@@ -342,7 +342,7 @@ def build_book(book_dir, book_tpl, ch_tpl):
             f'<span class="ct">{html.escape(m["title"])}</span><time>{html.escape(m["date"])}</time></a></li>'
             for _, md, m, _b in chapters)
     else:
-        items = '      <li class="none">まだまとめた章はなし</li>'
+        items = '      <li class="none">まだ記録なし</li>'
     info = "".join(
         f"<dt>{label}</dt><dd>{html.escape(book[key])}</dd>"
         for key, label in (("author", "著者"), ("publisher", "出版社"), ("started", "読み始め"), ("finished", "読み終わり"))
@@ -388,7 +388,7 @@ def build_reading():
                 f'    <li class="book"><a href="{b["slug"]}/index.html">'
                 f'<div class="cover">{cover_html(b, b["slug"] + "/")}</div>'
                 f'<p class="t">{html.escape(b["title"])}</p>'
-                f'<div class="m">{badge}<span>{b["count"]}章まとめ</span></div></a></li>')
+                f'<div class="m">{badge}<span>{b["count"]}章 記録</span></div></a></li>')
         items = "\n".join(cards)
     else:
         items = '    <li class="empty">まだ本なし</li>'
@@ -400,7 +400,7 @@ def build_reading():
         path.write_text(new, encoding="utf-8")
         print(f"  更新  {path.relative_to(ROOT)}（{len(books)} 冊）")
     else:
-        print("  ！ reading/index.html に <!-- books:start --> が見つからないので本棚は更新しなかった")
+        print("  ！ books/index.html に <!-- books:start --> が見つからないので本棚は更新しなかった")
 
 
 def main():

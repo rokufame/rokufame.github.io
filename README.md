@@ -21,11 +21,11 @@ AtCoder のまとめ記事と自己分析の深掘り記事は Markdown で書�
 
 `.nojekyll` は GitHub Pages に Jekyll を使わせないためのファイル（`.md` が勝手に変換されるのを防ぐ）。
 
-## 読書
+## 読書（Books）
 
-`projects/reading/` に 1 冊 1 フォルダで書く。
+`books/` に 1 冊 1 フォルダで書く。中身は本の要約ではなく、学習の記録（いつ・どこまで・詰まったところ・自分で出した問題）。
 
-1. `projects/reading/_example/` をフォルダごとコピーして、英数字の名前にする（例: `math-logic`）
+1. `books/_example/` をフォルダごとコピーして、英数字の名前にする（例: `math-logic`）
 2. `index.md` に本の情報（タイトル・著者・状態など）を書く。表紙の写真を置くなら `cover:` にファイル名を書く
 3. 章ごとに `01.md`, `02.md` … を作る
 4. `python3 tools/md2html.py` を実行する
