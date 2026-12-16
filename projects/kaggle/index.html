@@ -141,6 +141,25 @@ body::before {
 .comp .arrow { color: var(--k); font-size: 1.4rem; transition: transform .2s; }
 .comp a:hover .arrow { transform: translateX(6px); }
 @media (max-width: 760px) { .comp a { grid-template-columns: 1fr; padding: 24px 20px; } .comp .meta { text-align: left; } }
+
+/* ---- 記事：データサイエンスとは ---- */
+.ds { margin: 96px 0 0; padding: 32px; border: 1px solid var(--line); border-radius: 14px; }
+.ds .tag { margin: 0 0 8px; font-family: var(--mono); font-size: .78rem; color: var(--k); letter-spacing: .12em; }
+.ds h2 { margin: 0; color: #fff; font-size: clamp(1.5rem, 4vw, 2.1rem); line-height: 1.2; }
+.ds .date { margin: 6px 0 32px; font-family: var(--mono); font-size: .8rem; color: var(--muted); }
+.ds h3 { margin: 32px 0 12px; font-size: 1rem; color: #fff; }
+.ds h3::before { content: "# "; color: var(--k); font-family: var(--mono); }
+.ds p { margin: 0; }
+.ds .def { font-size: 1.1rem; color: #fff; }
+.ds .skills { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.ds .skills li { padding: 6px 14px; border: 1px solid var(--line); border-radius: 999px; font-size: .9rem; }
+.ds .flow { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: 0; padding: 0; list-style: none; }
+.ds .flow li { padding: 6px 12px; border: 1px solid var(--line); border-radius: 8px; font-size: .9rem; color: var(--muted); }
+.ds .flow li.on { border-color: var(--k); color: #fff; background: #0c1a26; }
+.ds .flow li.arrow { padding: 0; border: 0; color: var(--muted); background: none; }
+.ds .label { margin: 16px 0 6px; font-size: .8rem; color: var(--muted); }
+.ds .key { display: inline-block; padding: 8px 16px; border-left: 3px solid var(--k); background: #0c1a26; font-family: var(--mono); color: #fff; }
+@media (max-width: 760px) { .ds { padding: 24px 20px; } }
 </style>
 </head>
 <body>
@@ -188,6 +207,44 @@ body::before {
       </a>
     </li>
   </ul>
+
+  <article class="ds" id="data-science">
+    <p class="tag">NOTE</p>
+    <h2>データサイエンスとは</h2>
+    <p class="date">2026-12-16</p>
+
+    <h3>一言でいうと</h3>
+    <p class="def">データから、役に立つことを引き出す。</p>
+
+    <h3>必要な力</h3>
+    <ul class="skills">
+      <li>プログラミング</li>
+      <li>数学・統計</li>
+      <li>分野の知識</li>
+    </ul>
+
+    <h3>流れ</h3>
+    <ul class="flow">
+      <li>問い</li><li class="arrow">→</li>
+      <li>集める</li><li class="arrow">→</li>
+      <li>整える</li><li class="arrow">→</li>
+      <li>眺める（EDA）</li><li class="arrow">→</li>
+      <li>モデル</li><li class="arrow">→</li>
+      <li>評価</li><li class="arrow">→</li>
+      <li>伝える</li>
+    </ul>
+    <p class="label">Kaggleでは</p>
+    <ul class="flow">
+      <li class="on">整える</li><li class="arrow">→</li>
+      <li class="on">眺める</li><li class="arrow">→</li>
+      <li class="on">モデル</li><li class="arrow">→</li>
+      <li class="on">評価</li><li class="arrow">→</li>
+      <li class="on">提出</li>
+    </ul>
+
+    <h3>気をつけること</h3>
+    <p class="key">相関 ≠ 因果</p>
+  </article>
 </main>
 
 <script>
