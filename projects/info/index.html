@@ -166,6 +166,10 @@ body::before {
 .room.english { --c: #ff8f7a; }
 .room.other { --c: #7cc49a; }
 .room.book { --c: #7cc49a; }
+.room.mit { --c: #e0475b; }
+.room.net { --c: #8c1515; }
+.room.mit .room-name, .room.net .room-name { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; letter-spacing: -.01em; }
+.room.mit .room-no, .room.net .room-no { font-size: .8rem; overflow-wrap: anywhere; }
 .hub .crumb { margin: 0 0 32px; font-size: 13px; color: var(--muted); }
 .hub .crumb a { color: var(--muted); }
 .hub .empty { color: var(--muted); }
@@ -241,6 +245,177 @@ body::before {
   新しい分野を足すときは <section class="field"> ごとコピーする。
 -->
 <section class="field">
+  <h2 class="field-title">MIT：プログラミングの基礎</h2>
+  <p class="field-desc">最初の一歩と、プログラムの組み立て方。</p>
+  <ul class="rooms">
+    <li class="room mit">
+      <a href="https://ocw.mit.edu/courses/6-100l-introduction-to-cs-and-programming-using-python-fall-2022/" target="_blank" rel="noopener noreferrer">
+        <span class="room-no">6.100A</span>
+        <span><span class="room-name">Intro to CS and Programming in Python</span><span class="room-meta">6.100L 2022年版 ／ 旧 6.0001</span><p class="room-desc">Pythonで計算の考え方を学ぶ入門。</p></span>
+        <span class="room-arrow" aria-hidden="true">↗</span>
+      </a>
+    </li>
+    <li class="room net">
+      <a href="https://cs61a.org/" target="_blank" rel="noopener noreferrer">
+        <span class="room-no">CS61A</span>
+        <span><span class="room-name">Structure and Interpretation of Computer Programs</span><span class="room-meta">Berkeley ／ MIT 6.1010 の代わり</span><p class="room-desc">6.1010 は資料が非公開なので代わりに。</p></span>
+        <span class="room-arrow" aria-hidden="true">↗</span>
+      </a>
+    </li>
+    <li class="room mit">
+      <a href="https://ocw.mit.edu/courses/6-001-structure-and-interpretation-of-computer-programs-spring-2005/" target="_blank" rel="noopener noreferrer">
+        <span class="room-no">6.001</span>
+        <span><span class="room-name">Structure and Interpretation of Computer Programs</span><span class="room-meta">SICP ／ 2005年版</span><p class="room-desc">Schemeで抽象化を学ぶ古典。</p></span>
+        <span class="room-arrow" aria-hidden="true">↗</span>
+      </a>
+    </li>
+    <li class="room mit">
+      <a href="https://ocw.mit.edu/courses/6-005-software-construction-spring-2016/" target="_blank" rel="noopener noreferrer">
+        <span class="room-no">6.005</span>
+        <span><span class="room-name">Software Construction</span><span class="room-meta">設計・テスト・仕様</span><p class="room-desc">バグが少なく、読みやすく、変更しやすいコードの書き方。</p></span>
+        <span class="room-arrow" aria-hidden="true">↗</span>
+      </a>
+    </li>
+    <li class="room mit">
+      <a href="https://missing.csail.mit.edu/" target="_blank" rel="noopener noreferrer">
+        <span class="room-no">Missing</span>
+        <span><span class="room-name">The Missing Semester</span><span class="room-meta">シェル・Git・エディタ</span><p class="room-desc">講義で教わらない道具の使い方。</p></span>
+        <span class="room-arrow" aria-hidden="true">↗</span>
+      </a>
+    </li>
+  </ul>
+</section>
+<section class="field">
+  <h2 class="field-title">MIT：理論・アルゴリズム</h2>
+  <p class="field-desc">計算できるもの、効率よく計算する方法。</p>
+  <ul class="rooms">
+    <li class="room mit">
+      <a href="https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/" target="_blank" rel="noopener noreferrer">
+        <span class="room-no">6.006</span>
+        <span><span class="room-name">Introduction to Algorithms</span><span class="room-meta">アルゴリズム入門</span><p class="room-desc">基本のアルゴリズムとデータ構造。</p></span>
+        <span class="room-arrow" aria-hidden="true">↗</span>
+      </a>
+    </li>
+    <li class="room mit">
+      <a href="https://ocw.mit.edu/courses/6-046j-design-and-analysis-of-algorithms-spring-2015/" target="_blank" rel="noopener noreferrer">
+        <span class="room-no">6.046J</span>
+        <span><span class="room-name">Design and Analysis of Algorithms</span><span class="room-meta">6.006 の続き</span><p class="room-desc">アルゴリズムの設計と解析。</p></span>
+        <span class="room-arrow" aria-hidden="true">↗</span>
+      </a>
+    </li>
+    <li class="room mit">
+      <a href="https://ocw.mit.edu/courses/6-851-advanced-data-structures-spring-2012/" target="_blank" rel="noopener noreferrer">
+        <span class="room-no">6.851</span>
+        <span><span class="room-name">Advanced Data Structures</span><span class="room-meta">大学院</span><p class="room-desc">高度なデータ構造。6.046J の後に。</p></span>
+        <span class="room-arrow" aria-hidden="true">↗</span>
+      </a>
+    </li>
+    <li class="room mit">
+      <a href="https://ocw.mit.edu/courses/18-404j-theory-of-computation-fall-2020/" target="_blank" rel="noopener noreferrer">
+        <span class="room-no">18.404J</span>
+        <span><span class="room-name">Theory of Computation</span><span class="room-meta">計算理論 ／ シプサ本人の講義</span><p class="room-desc">『計算理論の基礎』と同じ流れ。</p></span>
+        <span class="room-arrow" aria-hidden="true">↗</span>
+      </a>
+    </li>
+  </ul>
+</section>
+<section class="field">
+  <h2 class="field-title">MIT：システム</h2>
+  <p class="field-desc">論理回路から、OS・コンパイラ・分散システムまで。</p>
+  <ul class="rooms">
+    <li class="room net">
+      <a href="https://courses.cs.washington.edu/courses/cse351/24sp/" target="_blank" rel="noopener noreferrer">
+        <span class="room-no">CSE351</span>
+        <span><span class="room-name">The Hardware/Software Interface</span><span class="room-meta">ワシントン大学 ／ MIT 6.1903 の代わり</span><p class="room-desc">C とアセンブリ。6.1903 は資料が非公開なので代わりに。</p></span>
+        <span class="room-arrow" aria-hidden="true">↗</span>
+      </a>
+    </li>
+    <li class="room mit">
+      <a href="https://ocw.mit.edu/courses/6-004-computation-structures-spring-2017/" target="_blank" rel="noopener noreferrer">
+        <span class="room-no">6.004</span>
+        <span><span class="room-name">Computation Structures</span><span class="room-meta">コンピュータアーキテクチャ</span><p class="room-desc">論理回路からCPUまで。パタヘネと並行。</p></span>
+        <span class="room-arrow" aria-hidden="true">↗</span>
+      </a>
+    </li>
+    <li class="room mit">
+      <a href="https://ocw.mit.edu/courses/6-033-computer-system-engineering-spring-2018/" target="_blank" rel="noopener noreferrer">
+        <span class="room-no">6.033</span>
+        <span><span class="room-name">Computer System Engineering</span><span class="room-meta">システム設計</span><p class="room-desc">大きなシステムの設計の考え方。</p></span>
+        <span class="room-arrow" aria-hidden="true">↗</span>
+      </a>
+    </li>
+    <li class="room mit">
+      <a href="https://pdos.csail.mit.edu/6.1810/" target="_blank" rel="noopener noreferrer">
+        <span class="room-no">6.1810</span>
+        <span><span class="room-name">Operating System Engineering</span><span class="room-meta">OS ／ 旧 6.S081・6.828</span><p class="room-desc">xv6 を読んで手を入れる。</p></span>
+        <span class="room-arrow" aria-hidden="true">↗</span>
+      </a>
+    </li>
+    <li class="room mit">
+      <a href="https://ocw.mit.edu/courses/6-035-computer-language-engineering-spring-2010/" target="_blank" rel="noopener noreferrer">
+        <span class="room-no">6.035</span>
+        <span><span class="room-name">Computer Language Engineering</span><span class="room-meta">コンパイラ</span><p class="room-desc">コンパイラを作る講義。6cc と並行。</p></span>
+        <span class="room-arrow" aria-hidden="true">↗</span>
+      </a>
+    </li>
+    <li class="room mit">
+      <a href="https://ocw.mit.edu/courses/6-172-performance-engineering-of-software-systems-fall-2018/" target="_blank" rel="noopener noreferrer">
+        <span class="room-no">6.172</span>
+        <span><span class="room-name">Performance Engineering of Software Systems</span><span class="room-meta">性能</span><p class="room-desc">速いプログラムを書くための講義。</p></span>
+        <span class="room-arrow" aria-hidden="true">↗</span>
+      </a>
+    </li>
+    <li class="room mit">
+      <a href="https://ocw.mit.edu/courses/6-5830-database-systems-fall-2023/" target="_blank" rel="noopener noreferrer">
+        <span class="room-no">6.5830</span>
+        <span><span class="room-name">Database Systems</span><span class="room-meta">データベース ／ 旧 6.830</span><p class="room-desc">データベースの中身と作り方。</p></span>
+        <span class="room-arrow" aria-hidden="true">↗</span>
+      </a>
+    </li>
+    <li class="room mit">
+      <a href="https://pdos.csail.mit.edu/6.824/" target="_blank" rel="noopener noreferrer">
+        <span class="room-no">6.5840</span>
+        <span><span class="room-name">Distributed Systems</span><span class="room-meta">分散システム ／ 旧 6.824</span><p class="room-desc">Go で Raft などを実装する。</p></span>
+        <span class="room-arrow" aria-hidden="true">↗</span>
+      </a>
+    </li>
+    <li class="room mit">
+      <a href="https://ocw.mit.edu/courses/6-858-computer-systems-security-fall-2014/" target="_blank" rel="noopener noreferrer">
+        <span class="room-no">6.858</span>
+        <span><span class="room-name">Computer Systems Security</span><span class="room-meta">セキュリティ</span><p class="room-desc">システムの攻撃と防御。</p></span>
+        <span class="room-arrow" aria-hidden="true">↗</span>
+      </a>
+    </li>
+  </ul>
+</section>
+<section class="field">
+  <h2 class="field-title">MIT：応用</h2>
+  <p class="field-desc">AI・機械学習・グラフィックス。</p>
+  <ul class="rooms">
+    <li class="room mit">
+      <a href="https://ocw.mit.edu/courses/6-034-artificial-intelligence-fall-2010/" target="_blank" rel="noopener noreferrer">
+        <span class="room-no">6.034</span>
+        <span><span class="room-name">Artificial Intelligence</span><span class="room-meta">AI</span><p class="room-desc">探索・推論・学習の基本。</p></span>
+        <span class="room-arrow" aria-hidden="true">↗</span>
+      </a>
+    </li>
+    <li class="room mit">
+      <a href="https://ocw.mit.edu/courses/6-036-introduction-to-machine-learning-fall-2020/" target="_blank" rel="noopener noreferrer">
+        <span class="room-no">6.036</span>
+        <span><span class="room-name">Introduction to Machine Learning</span><span class="room-meta">機械学習</span><p class="room-desc">機械学習の基本。Kaggle の土台。</p></span>
+        <span class="room-arrow" aria-hidden="true">↗</span>
+      </a>
+    </li>
+    <li class="room mit">
+      <a href="https://ocw.mit.edu/courses/6-837-computer-graphics-fall-2012/" target="_blank" rel="noopener noreferrer">
+        <span class="room-no">6.837</span>
+        <span><span class="room-name">Computer Graphics</span><span class="room-meta">グラフィックス</span><p class="room-desc">描画の数学とレンダリング。</p></span>
+        <span class="room-arrow" aria-hidden="true">↗</span>
+      </a>
+    </li>
+  </ul>
+</section>
+<section class="field">
   <h2 class="field-title">計算理論</h2>
   <p class="field-desc">計算とは何か、何が計算できて何ができないか。オートマトン、計算可能性、計算量。</p>
   <ul class="rooms">
@@ -287,6 +462,13 @@ body::before {
   <h2 class="field-title">ネットワーク</h2>
   <p class="field-desc">コンピュータ同士がどうつながり、データをやりとりするか。</p>
   <ul class="rooms">
+    <li class="room net">
+      <a href="https://cs144.github.io/" target="_blank" rel="noopener noreferrer">
+        <span class="room-no">CS144</span>
+        <span><span class="room-name">Introduction to Computer Networking</span><span class="room-meta">Stanford</span><p class="room-desc">TCPを自分で実装していく課題が中心。</p></span>
+        <span class="room-arrow" aria-hidden="true">↗</span>
+      </a>
+    </li>
     <li class="room book">
       <a href="../../books/コンピュータネットワーク-第6版/index.html">
         <span class="room-no">01</span>
