@@ -9,13 +9,13 @@
 /* ===== メニューバー（サイト共通。ここは触らない） ===== */
 
 :root {
-  color-scheme: dark;
-  --bg: #000;
-  --panel: #141414;
-  --line: #2a2a2a;
-  --text: #ececec;
-  --muted: #9a9a9a;
-  --accent: #8fd6ea;
+  color-scheme: light;
+  --bg: #f4f6f1;
+  --panel: #ffffff;
+  --line: #d6ddd2;
+  --text: #1f2a24;
+  --muted: #5f6b63;
+  --accent: #2f6b4f;
   --header-h: 56px;
   box-sizing: border-box;
   padding-top: env(safe-area-inset-top, 0px);
@@ -80,7 +80,7 @@ body::before {
 .dropdown.right { left: auto; right: 0; }
 .has-drop.open > .dropdown { display: block; }
 .dropdown a { color: var(--text); background: transparent; }
-.dropdown a:hover { background: #222; }
+.dropdown a:hover { background: #e9ece4; }
 .nav .settings {
   display: flex; align-items: center; justify-content: center;
   width: 36px; height: 36px; padding: 0; margin-left: 8px;
@@ -195,7 +195,7 @@ body { background: #f2f2f2; }
 /* 記事 */
 .chips { display: flex; flex-wrap: wrap; gap: 6px; }
 .chip { padding: 2px 10px; border: 1px solid #ccc; border-radius: 999px; background: #fff; color: #555; font: inherit; font-size: 12px; font-weight: 400; cursor: pointer; }
-.chip[aria-pressed="true"] { background: var(--link); border-color: var(--link); color: #fff; }
+.chip[aria-pressed="true"] { background: var(--link); border-color: var(--link); color: var(--text); }
 .arts { list-style: none; margin: 0; padding: 0; }
 .arts li { padding: 12px 15px; border-top: 1px solid var(--bd); }
 .arts li:first-child { border-top: 0; }

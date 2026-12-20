@@ -9,13 +9,13 @@
 /* ===== メニューバー（サイト共通。ここは触らない） ===== */
 
 :root {
-  color-scheme: dark;
-  --bg: #000;
-  --panel: #141414;
-  --line: #2a2a2a;
-  --text: #ececec;
-  --muted: #9a9a9a;
-  --accent: #8fd6ea;
+  color-scheme: light;
+  --bg: #f4f6f1;
+  --panel: #ffffff;
+  --line: #d6ddd2;
+  --text: #1f2a24;
+  --muted: #5f6b63;
+  --accent: #2f6b4f;
   --header-h: 56px;
   box-sizing: border-box;
   padding-top: env(safe-area-inset-top, 0px);
@@ -80,7 +80,7 @@ body::before {
 .dropdown.right { left: auto; right: 0; }
 .has-drop.open > .dropdown { display: block; }
 .dropdown a { color: var(--text); background: transparent; }
-.dropdown a:hover { background: #222; }
+.dropdown a:hover { background: #e9ece4; }
 .nav .settings {
   display: flex; align-items: center; justify-content: center;
   width: 36px; height: 36px; padding: 0; margin-left: 8px;
@@ -123,21 +123,21 @@ body::before {
 .kg .crumb { margin: 0 0 72px; font-size: 13px; color: var(--muted); }
 .crumb a { color: var(--muted); text-decoration: none; }
 .crumb a:hover { color: var(--k); }
-.kg h1 { margin: 0; color: #fff; font-weight: 800; font-size: clamp(3rem, 10vw, 6rem); line-height: 1; }
+.kg h1 { margin: 0; color: var(--text); font-weight: 800; font-size: clamp(3rem, 10vw, 6rem); line-height: 1; }
 .kg h1 span { color: var(--k); }
 .kg .lead { margin: 20px 0 56px; color: var(--muted); }
 .comps { list-style: none; margin: 0; padding: 0; display: grid; gap: 16px; }
 .comp a {
   position: relative; display: grid; grid-template-columns: 1fr auto auto; gap: 8px 24px; align-items: center;
   padding: 32px; border: 1px solid var(--line); border-radius: 14px; color: var(--text); text-decoration: none;
-  background: linear-gradient(90deg, #0c1a26, transparent 60%); transition: border-color .2s, transform .2s;
+  background: linear-gradient(90deg, #e6eee8, transparent 60%); transition: border-color .2s, transform .2s;
 }
 .comp a:hover, .comp a:focus-visible { border-color: var(--k); transform: translateX(4px); outline: none; }
-.comp .name { margin: 0; color: #fff; font-size: clamp(1.6rem, 4vw, 2.4rem); font-weight: 800; line-height: 1.1; }
+.comp .name { margin: 0; color: var(--text); font-size: clamp(1.6rem, 4vw, 2.4rem); font-weight: 800; line-height: 1.1; }
 .comp .desc { margin: 4px 0 0; color: var(--muted); font-size: .9rem; }
 .comp .meta { display: flex; gap: 24px; font-family: var(--mono); text-align: right; }
 .comp .meta small { display: block; color: var(--muted); font-size: .72rem; }
-.comp .meta b { color: #fff; font-size: 1.3rem; }
+.comp .meta b { color: var(--text); font-size: 1.3rem; }
 .comp .arrow { color: var(--k); font-size: 1.4rem; transition: transform .2s; }
 .comp a:hover .arrow { transform: translateX(6px); }
 @media (max-width: 760px) { .comp a { grid-template-columns: 1fr; padding: 24px 20px; } .comp .meta { text-align: left; } }
@@ -145,20 +145,20 @@ body::before {
 /* ---- 記事：データサイエンスとは ---- */
 .ds { margin: 96px 0 0; padding: 32px; border: 1px solid var(--line); border-radius: 14px; }
 .ds .tag { margin: 0 0 8px; font-family: var(--mono); font-size: .78rem; color: var(--k); letter-spacing: .12em; }
-.ds h2 { margin: 0; color: #fff; font-size: clamp(1.5rem, 4vw, 2.1rem); line-height: 1.2; }
+.ds h2 { margin: 0; color: var(--text); font-size: clamp(1.5rem, 4vw, 2.1rem); line-height: 1.2; }
 .ds .date { margin: 6px 0 32px; font-family: var(--mono); font-size: .8rem; color: var(--muted); }
-.ds h3 { margin: 32px 0 12px; font-size: 1rem; color: #fff; }
+.ds h3 { margin: 32px 0 12px; font-size: 1rem; color: var(--text); }
 .ds h3::before { content: "# "; color: var(--k); font-family: var(--mono); }
 .ds p { margin: 0; }
-.ds .def { font-size: 1.1rem; color: #fff; }
+.ds .def { font-size: 1.1rem; color: var(--text); }
 .ds .skills { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; list-style: none; }
 .ds .skills li { padding: 6px 14px; border: 1px solid var(--line); border-radius: 999px; font-size: .9rem; }
 .ds .flow { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: 0; padding: 0; list-style: none; }
 .ds .flow li { padding: 6px 12px; border: 1px solid var(--line); border-radius: 8px; font-size: .9rem; color: var(--muted); }
-.ds .flow li.on { border-color: var(--k); color: #fff; background: #0c1a26; }
+.ds .flow li.on { border-color: var(--k); color: var(--text); background: #e6eee8; }
 .ds .flow li.arrow { padding: 0; border: 0; color: var(--muted); background: none; }
 .ds .label { margin: 16px 0 6px; font-size: .8rem; color: var(--muted); }
-.ds .key { display: inline-block; padding: 8px 16px; border-left: 3px solid var(--k); background: #0c1a26; font-family: var(--mono); color: #fff; }
+.ds .key { display: inline-block; padding: 8px 16px; border-left: 3px solid var(--k); background: #e6eee8; font-family: var(--mono); color: var(--text); }
 @media (max-width: 760px) { .ds { padding: 24px 20px; } }
 </style>
 </head>

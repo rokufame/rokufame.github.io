@@ -8,13 +8,13 @@
 <style>
 
 :root {
-  color-scheme: dark;
-  --bg: #000;
-  --panel: #141414;
-  --line: #2a2a2a;
-  --text: #ececec;
-  --muted: #9a9a9a;
-  --accent: #8fd6ea;
+  color-scheme: light;
+  --bg: #f4f6f1;
+  --panel: #ffffff;
+  --line: #d6ddd2;
+  --text: #1f2a24;
+  --muted: #5f6b63;
+  --accent: #2f6b4f;
   --header-h: 56px;
   box-sizing: border-box;
   padding-top: env(safe-area-inset-top, 0px);
@@ -79,7 +79,7 @@ body::before {
 .dropdown.right { left: auto; right: 0; }
 .has-drop.open > .dropdown { display: block; }
 .dropdown a { color: var(--text); background: transparent; }
-.dropdown a:hover { background: #222; }
+.dropdown a:hover { background: #e9ece4; }
 .nav .settings {
   display: flex; align-items: center; justify-content: center;
   width: 36px; height: 36px; padding: 0; margin-left: 8px;
@@ -119,7 +119,7 @@ body::before {
 /* ==== projects hub ==== */
 .hub { max-width: 1080px; margin: 0 auto; padding: 72px 20px 160px; }
 .hub h1 {
-  margin: 0 0 20px; color: #fff; font-weight: 800; line-height: 1;
+  margin: 0 0 20px; color: var(--text); font-weight: 800; line-height: 1;
   font-size: clamp(3rem, 10vw, 6.5rem); letter-spacing: .02em;
 }
 .hub .lead { margin: 0 0 64px; color: var(--muted); font-size: clamp(1rem, 2vw, 1.25rem); }
@@ -139,7 +139,7 @@ body::before {
 .room a:hover, .room a:focus-visible { border-color: var(--c); transform: translateX(4px); outline: none; }
 .room a:hover::before, .room a:focus-visible::before { transform: scaleY(1); }
 .room-no { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; color: var(--c); font-size: .9rem; }
-.room-name { display: block; margin: 0 0 4px; color: #fff; font-size: clamp(1.6rem, 4vw, 2.6rem); font-weight: 800; line-height: 1.2; }
+.room-name { display: block; margin: 0 0 4px; color: var(--text); font-size: clamp(1.6rem, 4vw, 2.6rem); font-weight: 800; line-height: 1.2; }
 .room-desc { margin: 0; color: var(--muted); font-size: .95rem; }
 .room-arrow { color: var(--c); font-size: 1.4rem; transition: transform .2s; }
 .room a:hover .room-arrow { transform: translateX(6px); }
