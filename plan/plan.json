@@ -52,8 +52,8 @@
         { "text": "離散数学に関するまとめをブログに上げる", "done": false },
         { "text": "コンピュータの構成と設計　上下をブログにまとめる", "done": false },
         { "text": "英語　毎日30分", "done": false },
-        { "text": "Nand2tetorisとコンパイラの作成", "done": false },
-      ],
+        { "text": "Nand2tetorisとコンパイラの作成", "done": false }
+	],
       "review": ""
     }
   ],
