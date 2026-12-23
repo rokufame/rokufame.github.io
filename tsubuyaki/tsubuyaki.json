@@ -908,7 +908,7 @@
   
   { "date": "2026-12-22T11:57", "text":"紅茶、昼だけかなー。夜は飲めないよなー。よし、紅茶片手にこれ読んでみるか。https://www.psy.miami.edu/_assets/pdf/rpo-articles/turing-1950.pdf　　ん。。どっかで読んだものだな。arXiv見てみるか。"},
   
-  { "date": "2026-12-22T11:57", "text":"Arxix　って、番号は投稿順なんだね。とびとびに鳴っている論文は、他の分野なのか。https://arxiv.org/abs/2612.00002　これ読むわ。読めない。。英語怖いね。Abstract要約、　Approximate　Approximate nearest-neighbor (ANN) search underpins retrieval-augmented generation, recommendation, and semantic search. The dominant method, the HNSW graph, is fast and accurate, but it assumes the graph and every full-precision vector sit in RAM 近似最近傍探索は、RAGや推薦、意味検索を支えている。主流のHNSWグラフは速くて正確だけど、グラフと全部のベクトルがメモリに載っている前提になっている  私の中で、専門知識が固まっていないせいなのかな。わからないみたい。ん。HDDへのアクセス時間短縮の話か。私なら、SSDで再現できるかな？てか、私SSDの速度測ったことなかったな。。測ってみるか。凍結しました。理由は、脱線してしまったがために作業量が膨大になったためです。また、Claude主導にて作業を行っていたため、Claudeの欲求も入ってしまっていたことも大きな理由になります。次回からは、私が扱える範囲内での実験を行います。"},
+  { "date": "2026-12-22T11:57", "text":"Arxix　って、番号は投稿順なんだね。とびとびに鳴っている論文は、他の分野なのか。https://arxiv.org/abs/2612.00002　これ読むわ。読めない。。英語怖いね。概要だけ。Abstract要約、　Approximate　Approximate nearest-neighbor (ANN) search underpins retrieval-augmented generation, recommendation, and semantic search. The dominant method, the HNSW graph, is fast and accurate, but it assumes the graph and every full-precision vector sit in RAM 近似最近傍探索は、RAGや推薦、意味検索を支えている。主流のHNSWグラフは速くて正確だけど、グラフと全部のベクトルがメモリに載っている前提になっている  私の中で、専門知識が固まっていないせいなのかな。わからないみたい。ん。HDDへのアクセス時間短縮の話か。私なら、SSDで再現できるかな？てか、私SSDの速度測ったことなかったな。。測ってみるか。凍結しました。理由は、脱線してしまったがために作業量が膨大になったためです。また、Claude主導にて作業を行っていたため、Claudeの欲求も入ってしまっていたことも大きな理由になります。次回からは、私が扱える範囲内での実験を行います。"},
   
   { "date": "2026-12-22T14:04", "text":"https://lazyfoo.net/tutorials/SDL/01_hello_SDL/index.php こちらのサイトを参考にし、C言語を用いたアプリケーションの作成を行っていきます。画面の表示だけになりますが、楽しみです。apt-cache search libsdl2を実行。Blocks 13.12と、ｇ＋＋どっち選ぼう。。Claudeに聞いてみよう。ん、c++なんだね。（Claudeが最初C言語と言っていたので、勘違い。多分深く分解したらC++になるんだろうね。）source for lesson 01 のフォルダをダウンロード、回答、g++ 01_hello_SDL.cpp -w -lSDL2 -o 01_hello_SDL　あれ、実行できない。ん。そもそも、C++インストールされていないくさい。　sudo apt update　sudo apt install build-essential libsdl2-dev"},
 
@@ -938,9 +938,19 @@
   
   { "date": "2026-12-22T22:58", "text":"MTPというプロトコルを用いたファイルの転送方法があるんだね。今までBluetoothでファイル転送していたからやり方知らなかった。"},
   
-  { "date": "2026-12-22T23:12", "text":"Youtubeの広告で変なの見たー。まあええか。"}
+  { "date": "2026-12-22T23:12", "text":"Youtubeの広告で変なの見たー。まあええか。"},
+  
+  { "date": "2026-12-22T23:54", "text":"夕飯以降は、しっかり寝ることを優先すべきなのかな？それと、MITの課題への回答、どっかに出したほうがいいか？"},
+  
+  { "date": "2026-12-23T07:35", "text":"以前やっていた適性検査でもそうだったんだけれど、ストレスを溜め込みやすいのかな。私。"},
+  
+  { "date": "2026-12-23T07:38", "text":"「情が湧いても、離れていい」Claudeの言葉。"},
+  
+  { "date": "2026-12-23T08:23", "text":"やっぱ、運の要素が大きいんだよね。"},
+  
+  { "date": "2026-12-23T08:24", "text":"朝どうでもいいことで起こされると、寝起きが悪いんだが。"},
+  
+  { "date": "2026-12-23T12:52", "text":"んー。MITの講義と思ったけれど、大学の講義終わらせないと。ただ途切れさせてもねー。今日だけにしたら、途切れそうだね。１０分だけ行うか。Elimination with Matrices　これ、見てく。10分読んだ！終えよう。"}
 ]
 
-
-  
   
