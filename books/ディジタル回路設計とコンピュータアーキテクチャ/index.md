@@ -2,7 +2,7 @@
 title: ディジタル回路設計とコンピュータアーキテクチャ
 author: D.M.ハリス、S.L.ハリス
 publisher: 翔泳社
-status: 未読
+status: 読書中
 ---
 <!--
   章のまとめは 01.md, 02.md … として、このフォルダに作る（書き方は ../_example/01.md）。

@@ -2,7 +2,7 @@
 title: コンパイラの構成と最適化
 author: 中田育男
 publisher: 朝倉書店
-status: 未読
+status: 読書中
 ---
 <!--
   章のまとめは 01.md, 02.md … として、このフォルダに作る（書き方は ../_example/01.md）。
