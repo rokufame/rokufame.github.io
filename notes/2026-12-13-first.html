@@ -1,0 +1,532 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>大学院進学のために必要な事柄の列挙。 | ろくふぁめ</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E🖋%3C/text%3E%3C/svg%3E">
+<style>
+:root {
+  color-scheme: light;
+  --bg: #f4f6f1;
+  --panel: #ffffff;
+  --line: #d6ddd2;
+  --text: #1f2a24;
+  --muted: #5f6b63;
+  --accent: #2f6b4f;
+  --header-h: 56px;
+  box-sizing: border-box;
+  padding-top: env(safe-area-inset-top, 0px);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+html { scroll-padding-top: env(safe-area-inset-top, 0px); }
+*, *::before, *::after { box-sizing: inherit; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic UI", "Noto Sans JP", Meiryo, sans-serif;
+  line-height: 1.8;
+}
+body::before {
+  content: ""; position: fixed; inset: 0 0 auto; z-index: 20;
+  height: env(safe-area-inset-top, 0px); background: var(--bg);
+}
+
+/* ---- header ---- */
+.site-header {
+  position: sticky; top: env(safe-area-inset-top, 0px); z-index: 10;
+  background: var(--bg); border-bottom: 1px solid var(--line);
+}
+.bar {
+  max-width: 1080px; margin: 0 auto; padding: 0 20px;
+  height: var(--header-h); display: flex; align-items: center; justify-content: space-between;
+}
+.site-name {
+  color: var(--text); text-decoration: none;
+  font-size: 1.15rem; font-weight: 700; letter-spacing: .02em;
+}
+.nav { display: flex; align-items: center; gap: 4px; margin: 0; padding: 0; list-style: none; }
+.nav > li { position: relative; }
+.nav a, .nav button {
+  display: block; padding: 8px 12px; border-radius: 6px;
+  font: inherit; font-size: .95rem; color: var(--muted);
+  background: var(--bg); border: 0; cursor: pointer; text-decoration: none;
+}
+.nav a:hover, .nav button:hover, .nav button[aria-expanded="true"] { color: var(--text); }
+.nav a:focus-visible, .nav button:focus-visible, .site-name:focus-visible, .menu-toggle:focus-visible {
+  outline: 2px solid var(--accent); outline-offset: 2px;
+}
+.nav button::after {
+  content: ""; display: inline-block; margin-left: 8px; vertical-align: 2px;
+  width: 6px; height: 6px; border-right: 1.5px solid currentColor; border-bottom: 1.5px solid currentColor;
+  transform: rotate(45deg); transition: transform .15s;
+}
+.nav button[aria-expanded="true"]::after { transform: rotate(225deg); vertical-align: -1px; }
+.has-drop { display: flex; align-items: center; }
+.has-drop > a { padding-right: 4px; }
+.nav .drop-toggle { padding: 8px 10px 8px 2px; }
+.nav .drop-toggle::after { margin-left: 0; }
+.nav .settings::after { content: none; }
+
+.dropdown {
+  position: absolute; top: calc(100% + 6px); left: 0; min-width: 190px;
+  margin: 0; padding: 6px; list-style: none;
+  background: var(--panel); border: 1px solid var(--line); border-radius: 8px;
+  display: none;
+}
+.dropdown.right { left: auto; right: 0; }
+.has-drop.open > .dropdown { display: block; }
+.dropdown a { color: var(--text); background: transparent; }
+.dropdown a:hover { background: #e9ece4; }
+.nav .settings {
+  display: flex; align-items: center; justify-content: center;
+  width: 36px; height: 36px; padding: 0; margin-left: 8px;
+  color: var(--muted); border: 1px solid var(--line);
+}
+.nav .settings svg { width: 18px; height: 18px; }
+.nav .settings:hover { color: var(--text); }
+.nav .settings:hover { border-color: var(--accent); }
+
+.menu-toggle { display: none; }
+
+/* ---- hero ---- */
+.hero { position: relative; height: 160svh; overflow: hidden; }
+.group { position: absolute; display: flex; gap: 1.4rem; }
+.g1 { top: 14svh; left: 5vw; align-items: flex-end; }
+.g2 { top: 56svh; right: 5vw; flex-direction: column; align-items: flex-end; gap: .6rem; }
+.g3 { top: 100svh; left: 5vw; align-items: flex-end; }
+.msg {
+  margin: 0; padding: .1em; max-width: 14em;
+  font-size: clamp(2.1rem, 7.2vw, 6.4rem);
+  font-weight: 800; line-height: 1.3; letter-spacing: .03em; color: var(--text);
+}
+.g2 .msg { text-align: right; padding-right: 0; margin-right: -.03em; }
+.sub { margin: 0; max-width: 16em; font-size: .85rem; line-height: 1.8; color: var(--muted); }
+.g2 .sub { text-align: right; }
+.js .sub { opacity: 0; transition: opacity .9s ease; }
+.js .msg.in ~ .sub { opacity: 1; }
+.js .g1 .sub { transition-delay: 1.3s; }
+.js .g2 .sub { transition-delay: 2.3s; }
+.js .g3 .sub { transition-delay: 1s; }
+@media (max-width: 760px) {
+  .g1, .g3 { flex-direction: column; align-items: flex-start; gap: .4rem; }
+}
+.note { position: absolute; top: 20px; left: 0; right: 0; text-align: center; margin: 0; font-size: .8rem; color: var(--muted); }
+.js .msg { clip-path: inset(0 100% 0 0); transition: clip-path 1.2s cubic-bezier(.2, .8, .2, 1); }
+.js .msg.m1 { transition-delay: .3s; }
+.js .msg.m2 { clip-path: inset(0 0 0 100%); transition-delay: 1.2s; }
+.js .msg.in { clip-path: inset(0 0 0 0); }
+@media (prefers-reduced-motion: reduce) { .js .msg, .js .sub { transition: none; } }
+
+/* ---- mobile ---- */
+@media (max-width: 760px) {
+  .menu-toggle {
+    display: block; background: var(--bg); border: 1px solid var(--line); color: var(--text);
+    padding: 6px 12px; border-radius: 6px; font: inherit; font-size: .9rem; cursor: pointer;
+  }
+  .nav {
+    display: none; position: absolute; left: 0; right: 0; top: var(--header-h);
+    flex-direction: column; align-items: stretch; gap: 0; padding: 8px 20px 16px;
+    background: var(--bg); border-bottom: 1px solid var(--line);
+  }
+  .site-header.menu-open .nav { display: flex; }
+  .nav > li { width: 100%; }
+  .nav a, .nav button { width: 100%; text-align: left; padding: 12px 8px; }
+  .has-drop { flex-wrap: wrap; }
+  .has-drop > a { flex: 1; width: auto; padding-right: 8px; }
+  .nav .drop-toggle { width: 48px; padding: 12px 0; text-align: center; }
+  .has-drop > .dropdown { width: 100%; }
+  .dropdown, .dropdown.right { position: static; border: 0; padding: 0 0 0 12px; background: none; }
+  .nav .settings { margin: 8px 0 0; width: 100%; }
+}
+
+
+/* ---- about ---- */
+.nav a[aria-current="page"] { color: var(--text); }
+.about { max-width: 960px; margin: 0 auto; padding: 72px 20px 160px; }
+.about h1 {
+  margin: 0 0 24px; color: var(--text); font-weight: 800; line-height: 1;
+  font-size: clamp(3rem, 10vw, 6.5rem); letter-spacing: .02em;
+}
+.about .lead { margin: 0 0 72px; max-width: 28em; font-size: clamp(1.1rem, 2.4vw, 1.6rem); line-height: 1.7; }
+
+/* ---- note article ---- */
+.back { display: inline-block; margin-bottom: 40px; color: var(--muted); text-decoration: none; font-size: .9rem; }
+.back:hover { color: var(--accent); }
+.article-head { margin-bottom: 56px; padding-bottom: 24px; border-bottom: 1px solid var(--line); }
+.article-head time { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: .9rem; color: var(--muted); }
+.about .article-head h1 { margin: 8px 0 0; font-size: clamp(1.8rem, 5vw, 3rem); line-height: 1.3; }
+.body { max-width: 46em; }
+.body h2 { margin: 56px 0 16px; font-size: 1.4rem; color: var(--text); }
+.body h3 { margin: 36px 0 12px; font-size: 1.1rem; color: var(--text); }
+.body p, .body ul, .body ol { margin: 0 0 1.2em; }
+.body ul, .body ol { padding-left: 1.4em; }
+.body a { color: var(--accent); }
+.body code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: .9em;
+  padding: .1em .35em; background: var(--panel); border: 1px solid var(--line); border-radius: 4px;
+}
+.body pre {
+  margin: 0 0 1.4em; padding: 16px 18px; overflow-x: auto; line-height: 1.6;
+  background: var(--panel); border: 1px solid var(--line); border-radius: 8px;
+}
+.body pre code { padding: 0; background: none; border: 0; font-size: .88rem; }
+.body blockquote { margin: 0 0 1.2em; padding: 4px 0 4px 16px; border-left: 3px solid var(--line); color: var(--muted); }
+.body img { max-width: 100%; height: auto; }
+</style>
+</head>
+<body>
+
+<header class="site-header" id="siteHeader">
+  <div class="bar">
+    <a class="site-name" href="../index.html">ろくふぁめ</a>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="mainNav">メニュー</button>
+    <ul class="nav" id="mainNav">
+      <li><a href="../about.html">About</a></li>
+      <li><a href="../notes/index.html" aria-current="page">Notes</a></li>
+      <li><a href="../books/index.html">Books</a></li>
+      <li><a href="../projects.html">Projects</a></li>
+      <li><a href="../lab/index.html">Lab</a></li>
+      <li class="has-drop">
+        <a href="../link.html">Link</a>
+        <button type="button" class="drop-toggle" aria-label="Linkのメニューを開く" aria-expanded="false" aria-haspopup="true"></button>
+        <ul class="dropdown right">
+          <li><a href="https://github.com/rokufame" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+          <li><a href="https://x.com/o8c6p2" target="_blank" rel="noopener noreferrer">X</a></li>
+        </ul>
+      </li>
+      <li>
+        <button type="button" class="settings" aria-label="サイト設定" title="サイト設定">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+        </button>
+      </li>
+    </ul>
+  </div>
+</header>
+
+<!--
+  新しいメモの作り方:
+  1. このファイルをコピーして notes/YYYY-MM-DD-英数字.html という名前にする
+  2. <title>・<time>・<h1>・本文を書き換える
+  3. notes/index.html の一覧の一番上に <li> を追加する
+-->
+<main class="about">
+  <a class="back" href="index.html">← Notes 一覧</a>
+
+  <header class="article-head">
+    <time datetime="2026-12-13">2026-12-13</time>
+    <time datetime="2026-12-28">（2026-12-28 追記）</time>
+    <h1>大学院進学のために必要な事柄の列挙。</h1>
+  </header>
+
+  <article class="body">
+    <p>2029年の大学院への進学に向けて。必要事項を列挙していく。</p>
+    
+
+
+    <h2>生活習慣</h2>
+    <ul>
+      <li>
+        <details>
+          <summary>朝８時起床、夜１２時の就寝</summary>
+          <p>こちらについては学習時間に直結するため、意識して取ることが大事である。</p>
+        </details>
+      </li>
+      <li>
+        <details>
+          <summary>毎日２０〜３０分ほどの有酸素運動</summary>
+          <p></p>
+        </details>
+      </li>
+      <li>
+        <details>
+          <summary>朝食・昼食・夕食</summary>
+          <p>朝食はタンパク質を少し、昼は眠気を防ぐために炭水化物を少し。</p>
+        </details>
+      </li>
+      <li>
+        <details>
+          <summary>休む時間</summary>
+          <p>学習と学習の間は、何もしない時間を。</p>
+        </details>
+      </li>
+      <li>
+        <details>
+          <summary>危険を探すことを避ける</summary>
+          <p>ワーキングメモリーの消費と、睡眠の質の低下を避ける。また、ジョージ・ボナーノの「レジリエンス」研究により、身体的にダメージがなければ、ほとんどが元の水準に戻る、とも言われている。</p>
+        </details>
+      </li>
+      <li>
+        <details>
+          <summary>夜更かしは週１回まで</summary>
+          <p>夜更かしをしたがる日は、何かしら考えたいことがある可能性が高い。そのため、無くすのではなく、あらかじめ入れておく。ただし、健康上の理由もあるため、なるべく週１回に抑える。そのために、１回あたりの質を上げることを重視する。</p>
+        </details>
+      </li>
+    </ul>
+    <h2>学習</h2>
+    <ul>
+      <li>
+        <details>
+          <summary>週末（日曜日）の振り返り</summary>
+          <p>計画の修正や学習の振り返りなど。</p>
+        </details>
+      </li>
+      <li>
+        <details>
+          <summary>週末の休息日の設定</summary>
+          <p>燃え尽きを防ぎ、記憶の定着をさせるための日。</p>
+        </details>
+      </li>
+      <li>
+        <details>
+          <summary>英語</summary>
+          <p>毎日　20~30分。</p>
+        </details>
+      </li>
+      <li>
+        <details>
+          <summary>数学</summary>
+          <p>数学も毎日20~30分確実に。</p>
+        </details>
+      </li>
+      <li>
+        <details>
+          <summary>情報系</summary>
+          <p>計画に則った学習を</p>
+        </details>
+      </li>
+      <li>
+        <details>
+          <summary>過去問</summary>
+          <p>過去問を解けるレベルへの到達</p>
+        </details>
+      </li>
+      
+      
+    </ul>
+    <h2>進路</h2>
+    <ul>
+      <li>
+        <details>
+          <summary>なぜ進むのか</summary>
+          <p>一番の理由は、情報系の学問を研究したいから。</p>
+          <p>場所については、自分の希望と合うところを選ぶ。自由度が高く、それでいて、教育や指導はしっかり受けられるところ。</p>
+          <p>この二つは、両方そろっていることを条件にする。研究したいという理由だけだと、どこの大学でもいいことになってしまうから。</p>
+        </details>
+      </li>
+      <li>
+        <details>
+          <summary>卒業研究の内容を考えないとね。。</summary>
+          <p></p>
+        </details>
+      </li>
+      <li>
+      <li>
+        <details>
+          <summary>志望専攻の決定</summary>
+          <p></p>
+        </details>
+      </li>
+      <li>
+        <details>
+          <summary>研究室の決定</summary>
+          <p></p>
+        </details>
+      </li>
+      <li>
+        <details>
+          <summary>募集要項の確認</summary>
+          <p></p>
+        </details>
+      </li>
+      <li>
+        <details>
+          <summary>出願スケジュール・教員への連絡</summary>
+          <p></p>
+        </details>
+      </li>
+      <li>
+        <details>
+          <summary>研究室訪問</summary>
+          <p></p>
+        </details>
+      </li>
+      <li>
+        <details>
+          <summary>研究計画書</summary>
+          <p></p>
+        </details>
+      </li>
+      
+    </ul>
+    <h2>習得すべき力の列挙</h2>
+    <ul>
+      <li>
+        <details>
+          <summary>数学の力</summary>
+          <p>修士の入試試験に突破する程度の力と、試験後の研究力を支える程度の力を持つ。</p>
+        </details>
+      </li>
+      <li>
+        <details>
+          <summary>英語の力</summary>
+          <p>TOEIC、TOEFLにおいて、高スコアを獲得できる程度の力。。また、論文の読み込み、執筆ができる程度の力を持つことが期待される。</p>
+        </details>
+      </li>
+      <li>
+        <details>
+          <summary>情報系の力</summary>
+          <p>情報系の基礎を抑える程度の力を有することが求められる。</p>
+        </details>
+      </li>
+      <li>
+        <details>
+          <summary>研究の力</summary>
+          <p>質の高い、かつ社会的な意義のある研究をできる程度の力を持つことが求められる。</p>
+        </details>
+      </li>
+      <li>
+        <details>
+          <summary>広報の力</summary>
+          <p>自身のアウトプットによって、研究力の証明をする程度の力。こちらについては他の土台の上にあるため、優先度は比較的低いが、必要条件である。</p>
+        </details>
+      </li>
+      <li>
+        <details>
+          <summary>メタ認知能力</summary>
+          <p>自身が立たされている状況を把握し、長期的な目標のために活用、受容、または変更を行う。</p>
+        </details>
+      </li>
+      <li>
+        <details>
+          <summary>計画力</summary>
+          <p>他の力を支える基盤の一つ。計画を立てるだけでなく、なぜその形にしたのかを説明でき、ずれたときに直せる程度の力を持つ。</p>
+        </details>
+      </li>
+      <li>
+        <details>
+          <summary>凍結する力</summary>
+          <p>今やらないものを、やらないと決めて手放す力。凍結したものは、もうないものとして扱う。そのまま永久に凍結されるものもある。またやるときは、続きからではなく、新しく始める。始める力と同じくらい大事にする。</p>
+        </details>
+      </li>
+    </ul>
+    <h2>計画表の構想理由</h2>
+    <p>今の計画表が、なぜこの形になっているのか。変更する可能性あり。</p>
+    <ul>
+      <li>
+        <details>
+          <summary>進路に合った基盤の構築を最優先にする</summary>
+          <p>これについては、自分の資質によるものが大きいと思う。基盤ができていないうちに範囲の外へ手を広げることに、昔から抵抗がある。それなら、その資質に合わせて、進路に必要な基盤から先に固める。</p>
+        </details>
+      </li>
+      <li>
+        <details>
+          <summary>今日やることだけを上に置く</summary>
+          <p>自分の場合、何も考えずに上から進めるのが一番合っている。</p>
+        </details>
+      </li>
+      <li>
+        <details>
+          <summary>決める人と、やる人を分ける</summary>
+          <p>自分で決めた計画でも、後から見ると上からの指示のように見えて、変えたくなる。そのため、決める側を別の人のように書き、やる側は進めることに集中する。</p>
+        </details>
+      </li>
+      <li>
+        <details>
+          <summary>午前に講義、午後にまとめ</summary>
+          <p>頭が冴えている午前中に、優先度の高い大学の講義を終わらせる。</p>
+        </details>
+      </li>
+      <li>
+        <details>
+          <summary>予備日を置く</summary>
+          <p>遅れた分を受け止める日。予定を詰めきると、一度のずれで全体が崩れる。</p>
+        </details>
+      </li>
+      <li>
+        <details>
+          <summary>目的は下に畳んでおく</summary>
+          <p>大きな流れと、月・週の目的は、見直しのときだけ開く。毎日見るものではない。</p>
+        </details>
+      </li>
+      <li>
+        <details>
+          <summary>月の目的は、変更を前提にする</summary>
+          <p>先のことはわからない。向きだけを決めておき、合わなくなれば書き直す。</p>
+        </details>
+      </li>
+      <li>
+        <details>
+          <summary>週に一度、確認する</summary>
+          <p>計画どおりかを採点するのではなく、まずい方向に進んでいないかを見る。変わっていても、向きが合っていれば問題はない。</p>
+        </details>
+      </li>
+      <li>
+        <details>
+          <summary>見直しには、過去の記録を使う</summary>
+          <p>計画や、この記事を見直すときは、過去の会話や記録をまとめて Claude（AI）に渡すと、改善できるかもしれない。自分では気づきにくい繰り返しを、外から見てもらう。</p>
+          <p>ただし、なるべく自分の考察や考えを前提にする。先に自分で考え、そのあとで見てもらう。どう直すかは、自分で決める。</p>
+        </details>
+      </li>
+      <li>
+        <details>
+          <summary>引き出しに入れる</summary>
+          <p>やりたくなったものは、すぐに始めず、いったん凍結する。</p>
+        </details>
+      </li>
+    </ul>
+    <h2>見出しの例</h2>
+    <p>本文はふつうの段落で書く。<code>インラインコード</code>や<a href="https://github.com/rokufame">リンク</a>も使える。</p>
+
+    <pre><code>$ git add .
+$ git commit -m "add note"
+$ git push</code></pre>
+
+    <ul>
+      <li>箇条書き</li>
+      <li>も使える</li>
+    </ul>
+
+    <blockquote>引用はこう表示される。</blockquote>
+  </article>
+</main>
+
+<script>
+
+(function () {
+  var header = document.getElementById('siteHeader');
+  var toggle = header.querySelector('.menu-toggle');
+  var drops = header.querySelectorAll('.has-drop');
+
+  function closeAll(except) {
+    drops.forEach(function (li) {
+      if (li === except) return;
+      li.classList.remove('open');
+      li.querySelector('button').setAttribute('aria-expanded', 'false');
+    });
+  }
+
+  drops.forEach(function (li) {
+    var btn = li.querySelector('button');
+    btn.addEventListener('click', function (e) {
+      e.stopPropagation();
+      var open = !li.classList.contains('open');
+      closeAll(li);
+      li.classList.toggle('open', open);
+      btn.setAttribute('aria-expanded', String(open));
+    });
+  });
+
+  toggle.addEventListener('click', function () {
+    var open = !header.classList.contains('menu-open');
+    header.classList.toggle('menu-open', open);
+    toggle.setAttribute('aria-expanded', String(open));
+  });
+
+  document.addEventListener('click', function () { closeAll(null); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeAll(null); });
+})();
+</script>
+</body>
+</html>

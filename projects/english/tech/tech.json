@@ -1,0 +1,7 @@
+{
+  "logs": [
+    { "date": "2026-12-07", "minutes": 30, "content": "computer", "memo": "https://simple.wikipedia.org/wiki/Computer_monitor テレビと異なり、チャンネルが変更できないんだね。様々なモニターがある。私はあまり詳しくないんだよね。モニターはモニターだろう？、って。広くて安いのならいいかもね。" },
+    { "date": "2026-12-10", "minutes": 15, "content": "RFC 1925 The Twelve Networking Truths", "memo": "https://www.rfc-editor.org/rfc/rfc1925 ネットワークの定義かいー。面白かったー。(5)の訳：別々の複数の問題を、互いに依存し合う一つの複雑な解決策にまとめてしまうことは、いつでもできる。だが、たいていの場合、それは悪い考えだ。" }
+  ],
+  "scores": []
+}
